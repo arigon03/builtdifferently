@@ -391,3 +391,20 @@
     io.observe(v);
   });
 })();
+
+/* Sprachwahl merken: wer selbst DE, EN oder SQ antippt, wird auf der Startseite nicht mehr automatisch umgeleitet. */
+(function () {
+  "use strict";
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[hreflang]") : null;
+    if (!a) {
+      return;
+    }
+    var l = a.getAttribute("hreflang");
+    if (l === "de" || l === "en" || l === "sq") {
+      try {
+        localStorage.setItem("bd-lang", l);
+      } catch (err) {}
+    }
+  });
+})();
