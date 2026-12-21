@@ -58,4 +58,19 @@ for i in (1, 2):
     r = cv2.resize(im, (420, round(im.shape[0] * 420 / im.shape[1])), interpolation=cv2.INTER_AREA)
     cv2.imwrite(f'{OUT}/okrelaxi-{i}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 72])
 
+
+# 7) Hero-Bilder: echtes Lifestyle aus dem Archiv, Format 4:5 (Wechselbilder oben)
+HERO = [
+    ('hero-baum',   f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/weihnachtsbaum-frontal.jpg', (60, 1950, 0, 1512), 56),
+    ('hero-licht',  f'{ARCHIV}/01_BESTE/zuerich-lichterwand-anzug.jpg',                    (0, 1890, 0, 1512), 46),
+    ('hero-parade', f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/paradeplatz-ruecken-nacht.jpg', (60, 1950, 0, 1512), 56),
+]
+for name, src, (y0, y1, x0, x1), q in HERO:
+    im = cv2.imread(src)[y0:y1, x0:x1]
+    save(lift(im, 0.9), name, [600, 800, 900], q_webp=q, q_jpg=72)
+
+# 8) Autorfoto: das bisherige echte Foto (assets/bd/autor.jpg), wie Arigon es will
+im = cv2.imread('assets/bd/autor.jpg')
+save(im, 'autor-alt', [600, 900], q_webp=70, q_jpg=78)
+
 print('fertig')
