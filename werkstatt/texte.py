@@ -20,7 +20,7 @@ REELS = [  # (Reel-ID, Bild, Aufrufe gesamt laut Instagram, Stand 16.12.2026)
 ]
 
 # Wechselbilder oben: (Datei, Bildausschnitt fürs Handy x% y%)
-HERO = [("hero-terrasse", "50% 0%"), ("hero-einfahrt", "50% 25%"), ("hero-licht", "60% 26%"), ("hero-garage", "50% 40%")]
+HERO = [("hero-terrasse", "50% 0%"), ("hero-einfahrt", "50% 25%"), ("hero-licht", "60% 26%"), ("hero-vorfahrt", "50% 52%")]
 
 T = {}
 
@@ -34,7 +34,7 @@ T["de"] = dict(
     hero_alts=["Arigon Ramosaj nachts im Mantel, hinter ihm die Lichter von Zürich",
                "Schwarzer Sportwagen und schwarzer Geländewagen in der Einfahrt eines modernen Hauses",
                "Arigon Ramosaj im Anzug vor einer Wand aus Lichtern",
-               "Dunkelgrüner Sportwagen in einer Garage"],
+               "Arigon Ramosaj nachts im langen Mantel neben dunklen Autos"],
     hero_tag="@arigon.ramosaj · 4,7 Mio. Aufrufe in 30 Tagen",
     eyebrow="Das E-Book von Arigon Ramosaj",
     h1="Du machst alles richtig. Und kommst trotzdem nicht vorwärts.",
@@ -129,7 +129,7 @@ T["en"] = dict(
     hero_alts=["Arigon Ramosaj at night in a coat, the lights of Zürich behind him",
                "A black sports car and a black SUV in the driveway of a modern house",
                "Arigon Ramosaj in a suit in front of a wall of lights",
-               "A dark green sports car in a garage"],
+               "Arigon Ramosaj at night in a long coat next to dark cars"],
     hero_tag="@arigon.ramosaj · 4.7M views in 30 days",
     eyebrow="The e-book by Arigon Ramosaj",
     h1="You do everything right. And you're still not getting ahead.",
@@ -216,7 +216,7 @@ T["sq"] = dict(
     hero_alts=["Arigon Ramosaj natën me pallto, pas tij dritat e Zürichut",
                "Një makinë sportive e zezë dhe një fuoristradë e zezë në hyrjen e një shtëpie moderne",
                "Arigon Ramosaj me kostum para një muri me drita",
-               "Një makinë sportive jeshile e errët në një garazh"],
+               "Arigon Ramosaj natën me pallto të gjatë pranë makinave të errëta"],
     hero_tag="@arigon.ramosaj · 4,7 milionë shikime në 30 ditë",
     eyebrow="Libri elektronik i Arigon Ramosajt",
     h1="I bën të gjitha si duhet. E prapë nuk po ecën përpara.",

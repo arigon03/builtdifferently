@@ -70,9 +70,10 @@ for name, src, (y0, y1, x0, x1), q, g in HERO:
 # 7a) Titelbilder aus Fotos, die Arigon im Chat geschickt hat (21.12.2026). Farben wie im Original, so will er es:
 # nicht aufhellen, das Display-P3-Profil bleibt in den Dateien. Die Vorlagen in assets/bd/ sind schon zugeschnitten
 # und bereinigt: kein Warenhaus-Schriftzug (terrasse), keine Hausnummer und kein lesbares Nummernschild (einfahrt),
-# keine Markenschilder an der Wand und kein Wappen auf dem Auto (garage).
+# keine Markenschilder an der Wand und kein Wappen auf dem Auto (garage, im Moment nicht auf der Seite),
+# keine Nummernschilder und keine Markenzeichen an den Autos (vorfahrt).
 from PIL import Image
-for name, q in (('hero-terrasse', 76), ('hero-einfahrt', 72), ('hero-garage', 76)):
+for name, q in (('hero-terrasse', 76), ('hero-einfahrt', 72), ('hero-vorfahrt', 76)):
     src = Image.open(f'assets/bd/{name}.jpg'); icc = src.info.get('icc_profile')
     for tw in (600, 800, 900):
         r = src.resize((tw, round(src.height * tw / src.width)), Image.LANCZOS)
