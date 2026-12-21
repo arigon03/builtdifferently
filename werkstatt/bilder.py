@@ -1,0 +1,61 @@
+"""Built Differently v2: macht alle Bilder für die neue Seite klein und schnell (WebP + JPEG-Ersatz).
+Quellen: echte Fotos aus Arigon-Content-Archiv (Pfade unten), echte Buchseiten aus assets/bd/buch/, Reel-Bilder.
+Aufruf: python3 werkstatt/bilder.py  (aus dem Repo-Ordner)"""
+import cv2, os, glob, numpy as np
+
+OUT = 'assets/v2'
+ARCHIV = '/mnt/user-data/uploads/Arigon-Content-Archiv/BILDER'
+os.makedirs(OUT, exist_ok=True)
+
+def lift(img, gamma=0.88):
+    lut = np.array([((i / 255.0) ** gamma) * 255 for i in range(256)]).clip(0, 255).astype('uint8')
+    return cv2.LUT(img, lut)
+
+def save(img, name, widths, q_webp=74, q_jpg=80, jpg=True):
+    h, w = img.shape[:2]
+    for tw in widths:
+        th = round(h * tw / w)
+        r = cv2.resize(img, (tw, th), interpolation=cv2.INTER_AREA) if tw < w else img
+        cv2.imwrite(f'{OUT}/{name}-{tw}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, q_webp])
+        if jpg:
+            cv2.imwrite(f'{OUT}/{name}-{tw}.jpg', r, [cv2.IMWRITE_JPEG_QUALITY, q_jpg, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
+
+# 1) Hero: Arigon nachts unter der Strassenlaterne (echtes Foto)
+im = cv2.imread(f'{ARCHIV}/04_AUSWAHL_AUS_REST/1_Autorfoto/portrait-nacht-laterne.jpg')
+crop = im[500:2490, 240:1932]
+save(lift(crop), 'arigon-hero', [800, 1100], q_webp=66, q_jpg=76)
+
+# 2) Autor: Arigon im Anzug vor der Lichterwand (echtes Foto)
+im = cv2.imread(f'{ARCHIV}/01_BESTE/zuerich-lichterwand-anzug.jpg')
+crop = im[380:1770, 400:1512]
+save(lift(crop, 0.9), 'arigon-autor', [600, 900], q_webp=60, q_jpg=74)
+
+# 3) Cover (echtes Buchcover)
+cov = cv2.imread('assets/bd/cover.jpg')
+save(cov, 'cover', [300, 620], q_webp=82)
+
+# 4) Echte Buchseiten pro Sprache
+for lang in ['de', 'en', 'sq']:
+    os.makedirs(f'{OUT}/buch/{lang}', exist_ok=True)
+    for i in range(1, 8):
+        src = f'assets/bd/buch/{lang}/seite-{i}.jpg'
+        if not os.path.exists(src):
+            print('fehlt', src); continue
+        im = cv2.imread(src)
+        r = cv2.resize(im, (520, round(im.shape[0] * 520 / im.shape[1])), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(f'{OUT}/buch/{lang}/seite-{i}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 72])
+
+# 5) Reels (echte Standbilder aus Arigons Reels)
+os.makedirs(f'{OUT}/reels', exist_ok=True)
+for src in sorted(glob.glob('assets/bd/reels/*.jpg')):
+    im = cv2.imread(src)
+    r = cv2.resize(im, (400, 500), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(f'{OUT}/reels/{os.path.basename(src)[:-4]}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 70])
+
+# 6) OKRELAXI-Belege (echte Screenshots)
+for i in (1, 2):
+    im = cv2.imread(f'assets/bd/okrelaxi/bestellungen-{i}.jpg')
+    r = cv2.resize(im, (420, round(im.shape[0] * 420 / im.shape[1])), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(f'{OUT}/okrelaxi-{i}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 72])
+
+print('fertig')

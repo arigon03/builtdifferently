@@ -24,9 +24,12 @@
   window.posthog.register({ sprache: lang });
 
   function stelle(el) {
-    var box = el.closest ? el.closest("article[id], section[id], header, footer") : null;
+    var box = el.closest ? el.closest("[data-stelle], article[id], section[id], header, footer") : null;
     if (!box) {
       return "unbekannt";
+    }
+    if (box.getAttribute("data-stelle")) {
+      return box.getAttribute("data-stelle");
     }
     return box.id ? box.id.replace(/-d$/, "") : box.tagName.toLowerCase();
   }
