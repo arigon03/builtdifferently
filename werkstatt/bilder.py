@@ -60,14 +60,17 @@ for i in (1, 2):
 
 
 # 7) Hero-Bilder: echtes Lifestyle aus dem Archiv, Format 4:5 (Wechselbilder oben)
+# hero-terrasse: Foto von Arigon im Chat (21.12.2026). assets/bd/hero-terrasse.jpg ist schon zugeschnitten,
+# der Leuchtschriftzug eines Warenhauses oben ist entfernt (keine Logos). Hier nur aufhellen, die Nacht ist sehr dunkel.
 HERO = [
-    ('hero-baum',   f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/weihnachtsbaum-frontal.jpg', (60, 1950, 0, 1512), 56),
-    ('hero-licht',  f'{ARCHIV}/01_BESTE/zuerich-lichterwand-anzug.jpg',                    (0, 1890, 0, 1512), 46),
-    ('hero-parade', f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/paradeplatz-ruecken-nacht.jpg', (60, 1950, 0, 1512), 56),
+    ('hero-terrasse', 'assets/bd/hero-terrasse.jpg',                                          (0, 1438, 0, 1150), 76, 0.74),
+    ('hero-baum',   f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/weihnachtsbaum-frontal.jpg', (60, 1950, 0, 1512), 56, 0.9),
+    ('hero-licht',  f'{ARCHIV}/01_BESTE/zuerich-lichterwand-anzug.jpg',                    (0, 1890, 0, 1512), 46, 0.9),
+    ('hero-parade', f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/paradeplatz-ruecken-nacht.jpg', (60, 1950, 0, 1512), 56, 0.9),
 ]
-for name, src, (y0, y1, x0, x1), q in HERO:
+for name, src, (y0, y1, x0, x1), q, g in HERO:
     im = cv2.imread(src)[y0:y1, x0:x1]
-    save(lift(im, 0.9), name, [600, 800, 900], q_webp=q, q_jpg=72)
+    save(lift(im, g), name, [600, 800, 900], q_webp=q, q_jpg=72)
 
 # 8) Autorfoto: das bisherige echte Foto (assets/bd/autor.jpg), wie Arigon es will
 im = cv2.imread('assets/bd/autor.jpg')

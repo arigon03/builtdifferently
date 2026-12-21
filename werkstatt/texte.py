@@ -20,7 +20,7 @@ REELS = [  # (Reel-ID, Bild, Aufrufe gesamt laut Instagram, Stand 16.12.2026)
 ]
 
 # Wechselbilder oben: (Datei, Bildausschnitt fürs Handy x% y%)
-HERO = [("hero-licht", "60% 26%"), ("hero-baum", "52% 66%"), ("hero-parade", "46% 6%")]
+HERO = [("hero-terrasse", "50% 0%"), ("hero-licht", "60% 26%"), ("hero-parade", "46% 6%")]
 
 T = {}
 
@@ -31,8 +31,8 @@ T["de"] = dict(
     desc="Du machst alles richtig und kommst trotzdem nicht vorwärts? Das E-Book von Arigon Ramosaj erklärt, was dir Schule, Bank und Chef nie erklärt haben. 157 Seiten, PDF, CHF 39, 60 Tage Geld zurück.",
     og_alt="Arigon Ramosaj nachts im Mantel, daneben das Cover von Built Differently",
     lang_name="Deutsch",
-    hero_alts=["Arigon Ramosaj im Anzug vor einer Wand aus Lichtern",
-               "Arigon Ramosaj im Anzug vor einem grossen Weihnachtsbaum in Zürich",
+    hero_alts=["Arigon Ramosaj nachts im Mantel, hinter ihm die Lichter von Zürich",
+               "Arigon Ramosaj im Anzug vor einer Wand aus Lichtern",
                "Arigon Ramosaj nachts in der Zürcher Innenstadt"],
     hero_tag="@arigon.ramosaj · 4,7 Mio. Aufrufe in 30 Tagen",
     eyebrow="Das E-Book von Arigon Ramosaj",
@@ -125,8 +125,8 @@ T["en"] = dict(
     desc="You do everything right and you're still not getting ahead? The e-book by Arigon Ramosaj explains what school, the bank and your boss never explained. 156 pages, PDF, $39, 60-day money-back guarantee.",
     og_alt="Arigon Ramosaj at night in a coat, next to the cover of Built Differently",
     lang_name="English",
-    hero_alts=["Arigon Ramosaj in a suit in front of a wall of lights",
-               "Arigon Ramosaj in a suit in front of a giant Christmas tree in Zürich",
+    hero_alts=["Arigon Ramosaj at night in a coat, the lights of Zürich behind him",
+               "Arigon Ramosaj in a suit in front of a wall of lights",
                "Arigon Ramosaj at night in downtown Zürich"],
     hero_tag="@arigon.ramosaj · 4.7M views in 30 days",
     eyebrow="The e-book by Arigon Ramosaj",
@@ -211,8 +211,8 @@ T["sq"] = dict(
     desc="I bën të gjitha si duhet dhe prapë nuk po ecën përpara? Libri elektronik i Arigon Ramosajt shpjegon atë që shkolla, banka dhe shefi s'ta kanë shpjeguar kurrë. 153 faqe, PDF, CHF 39, 60 ditë garanci kthimi parash.",
     og_alt="Arigon Ramosaj natën me pallto, pranë kopertinës së Built Differently",
     lang_name="Shqip",
-    hero_alts=["Arigon Ramosaj me kostum para një muri me drita",
-               "Arigon Ramosaj me kostum para një peme të madhe Krishtlindjesh në Zürich",
+    hero_alts=["Arigon Ramosaj natën me pallto, pas tij dritat e Zürichut",
+               "Arigon Ramosaj me kostum para një muri me drita",
                "Arigon Ramosaj natën në qendër të Zürichut"],
     hero_tag="@arigon.ramosaj · 4,7 milionë shikime në 30 ditë",
     eyebrow="Libri elektronik i Arigon Ramosajt",
