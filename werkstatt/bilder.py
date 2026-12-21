@@ -81,6 +81,14 @@ for name, q in (('hero-terrasse', 76), ('hero-einfahrt', 72), ('hero-vorfahrt', 
         if tw == 600 and name == 'hero-terrasse':   # Ersatz-JPEG nur für das erste Bild
             r.save(f'{OUT}/{name}-600.jpg', 'JPEG', quality=74, progressive=True, icc_profile=icc)
 
+# 7b) Belege, von Arigon im Chat geschickt (21.12.2026): drei Story-Erwähnungen aus seinem Thank-You-Bild
+# und der Shopify-Screenshot mit den Bestellungen #1079 bis #1083 (Farbprofil bleibt)
+im = Image.open('assets/bd/story-erwaehnungen.png').convert('RGB')
+im.save(f'{OUT}/story-erwaehnungen.webp', 'WEBP', quality=80, method=6)
+src = Image.open('assets/bd/okrelaxi/bestellungen-3.jpg'); icc = src.info.get('icc_profile')
+r = src.resize((700, round(src.height * 700 / src.width)), Image.LANCZOS)
+r.save(f'{OUT}/okrelaxi-3.webp', 'WEBP', quality=74, method=6, icc_profile=icc)
+
 # 8) Autorfoto: das bisherige echte Foto (assets/bd/autor.jpg), wie Arigon es will
 im = cv2.imread('assets/bd/autor.jpg')
 save(im, 'autor-alt', [600, 900], q_webp=70, q_jpg=78)

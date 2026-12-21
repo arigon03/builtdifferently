@@ -6,7 +6,7 @@ Aufruf aus dem Repo-Ordner:
 
 Typografie: genau fünf Grössen (--t1 Titel, --t2 Zwischentitel, --t3 Text, --t4 klein/Knopf, --t5 Etikett).
 """
-import html, json, os, sys
+import html, math, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from texte import T, REELS, HERO
@@ -21,11 +21,11 @@ def e(s):
 
 
 def fmt_views(n, lang):
+    # immer abrunden: nie mehr anzeigen, als Instagram zeigt
     if n >= 1_000_000:
-        m = f"{n / 1e6:.1f}"
+        m = f"{math.floor(n / 100_000) / 10:.1f}"
         return {"de": m.replace(".", ",") + " Mio.", "en": m + "M", "sq": m.replace(".", ",") + " milionë"}[lang]
-    k = n / 1000
-    ks = f"{k:.0f}" if k == int(k) else f"{k:.1f}"
+    ks = f"{n // 1000}" if n % 1000 == 0 else f"{math.floor(n / 100) / 10:.1f}"
     return {"de": ks.replace(".", ",") + " Tsd.", "en": ks + "K", "sq": ks.replace(".", ",") + " mijë"}[lang]
 
 
@@ -126,6 +126,15 @@ details[open]>summary::after{content:"\2013"}
 .links small{display:block;font:500 var(--t5)/1.3 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .proof img{width:100%%;border:1px solid #3A3220;border-radius:2px}
+.proof img.wide{grid-column:1/-1}
+/* Proof: echte Zahlen */
+.stats{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.stat{display:flex;align-items:baseline;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#101114}
+.stat b{font:600 var(--t2)/1.1 PF,Georgia,serif;color:var(--gold);min-width:6.4ch;font-variant-numeric:lining-nums tabular-nums}
+.stat span{font-size:var(--t4);color:var(--soft)}
+.ment{margin:14px 0 0;max-width:420px}
+.ment img{width:100%%;height:auto;border-radius:3px}
+.ment figcaption{margin-top:8px}
 /* Reels */
 .reels{grid-auto-columns:min(40%%,170px);gap:10px}
 .reel{position:relative;border-radius:3px;overflow:hidden;background:#181B20}
@@ -173,6 +182,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
  .sec{padding:96px 0}
  .rail{max-width:var(--max);margin:0 auto;grid-auto-columns:calc((100%% - 3*14px)/4.3);gap:14px}
  .reels{grid-auto-columns:calc((100%% - 5*12px)/6.3)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat{display:block}
+ .stat b{display:block;margin-bottom:6px}
  .paket{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
  .paket .card{margin-top:0;position:sticky;top:24px}
  .autor{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
@@ -302,7 +314,7 @@ def page(lang, preview=False):
         f'<figcaption class="cap">{e(t["pages_cap"][i])}</figcaption></figure>' for i in order)
     look = f'''
 <section id="einblick" class="sec alt">
- <div class="wrap hd"><p class="lbl">{e(t["look_lbl"])}</p><h2>{e(t["look_h2"])}</h2></div>
+ <div class="wrap"><div class="hd"><p class="lbl">{e(t["look_lbl"])}</p><h2>{e(t["look_h2"])}</h2></div></div>
  <div class="rail" tabindex="0" aria-label="{e(t["look_h2"])}">{pages}</div>
 </section>'''
 
@@ -340,7 +352,7 @@ def page(lang, preview=False):
    <details class="acc"><summary>{e(t["check_summary"])}</summary><div class="acc__in">
     <div class="links">{linkhtml}</div>
     <p class="small" style="margin-top:12px">{e(t["proof_txt"])}</p>
-    <div class="proof"><img loading="lazy" decoding="async" src="{A}okrelaxi-1.webp" width="420" height="733" alt="{e(t["proof_alts"][0])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-2.webp" width="420" height="733" alt="{e(t["proof_alts"][1])}"></div>
+    <div class="proof"><img class="wide" loading="lazy" decoding="async" src="{A}okrelaxi-3.webp" width="700" height="839" alt="{e(t["proof_alts"][2])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-1.webp" width="420" height="733" alt="{e(t["proof_alts"][0])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-2.webp" width="420" height="733" alt="{e(t["proof_alts"][1])}"></div>
    </div></details>
   </div>
  </div>
@@ -349,9 +361,12 @@ def page(lang, preview=False):
     reels = "".join(
         f'<div class="reel"><img loading="lazy" decoding="async" src="{A}reels/{img}.webp" width="400" height="500" alt="{e(REEL_ALT[lang].get(rid, "Reel"))}">'
         f'<span><b>{fmt_views(v, lang)}</b>{e(t["views"])}</span></div>' for rid, img, v in REELS)
+    stats = "".join(f'<li class="stat"><b>{e(n)}</b><span>{e(l)}</span></li>' for n, l in t["stats"])
     reach = f'''
 <section id="reichweite" class="sec">
- <div class="wrap hd"><p class="lbl">{e(t["reach_lbl"])}</p><h2>{e(t["reach_h2"])}</h2></div>
+ <div class="wrap"><div class="hd"><p class="lbl">{e(t["reach_lbl"])}</p><h2>{e(t["reach_h2"])}</h2></div></div>
+ <div class="wrap"><ul class="stats">{stats}</ul>
+  <figure class="ment"><img loading="lazy" decoding="async" src="{A}story-erwaehnungen.webp" width="588" height="394" alt="{e(t["share_alt"])}"><figcaption class="small">{e(t["share_txt"])}</figcaption></figure></div>
  <div class="rail reels" tabindex="0" aria-label="Reels">{reels}</div>
  <div class="wrap"><p class="small note">{e(t["reach_note"])}</p></div>
 </section>'''
