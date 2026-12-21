@@ -63,16 +63,16 @@ h2{font-size:var(--t2);line-height:1.22}
 /* Hero mit Wechselbildern */
 .show{position:relative;overflow:hidden;background:#111;height:clamp(180px,calc(100vh - 400px),520px)}
 @supports (height:1svh){.show{height:clamp(180px,calc(100svh - 400px),520px)}}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
 .slide.on{opacity:1}
 .slide img{width:100%%;height:100%%;object-fit:cover}
-.go .slide.on img{animation:kb 7s ease-out both}
+.go .slide.on img{animation:kb 4s ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
 .bars{position:absolute;z-index:2;top:10px;left:var(--g);right:var(--gr);display:flex;gap:4px}
 .bars i{flex:1;height:2px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
 .bars i::after{content:"";display:block;height:100%%;background:#fff;transform:scaleX(0);transform-origin:0 50%%}
 .bars i.done::after{transform:none}
-.go .bars i.run::after{animation:bar 5s linear both}
+.go .bars i.run::after{animation:bar 3s linear both}
 @keyframes bar{to{transform:none}}
 .tag{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:28px var(--gr) 10px var(--g);background:linear-gradient(180deg,rgba(10,10,11,0),rgba(10,10,11,.75));font-size:var(--t4);color:var(--soft)}
 .hero__text{padding-top:16px;padding-bottom:36px}
@@ -398,7 +398,7 @@ var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".s
 var mark=function(){for(var i=0;i<br.length;i++){br[i].className=i<n?"done":(i===n&&!still?"run":"")}};mark();
 if(still||sl.length<2)return;
 var go=function(){s.classList.add("go");Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")});
-setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},5000)};
+setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},3000)};
 if(document.readyState==="complete"){go()}else{window.addEventListener("load",go)}
 })();</script>'''
     foot = f'''

@@ -20,7 +20,7 @@ REELS = [  # (Reel-ID, Bild, Aufrufe gesamt laut Instagram, Stand 16.12.2026)
 ]
 
 # Wechselbilder oben: (Datei, Bildausschnitt fürs Handy x% y%)
-HERO = [("hero-terrasse", "50% 0%"), ("hero-licht", "60% 26%"), ("hero-parade", "46% 6%")]
+HERO = [("hero-terrasse", "50% 0%"), ("hero-einfahrt", "50% 25%"), ("hero-licht", "60% 26%"), ("hero-garage", "50% 40%")]
 
 T = {}
 
@@ -32,8 +32,9 @@ T["de"] = dict(
     og_alt="Arigon Ramosaj nachts im Mantel, daneben das Cover von Built Differently",
     lang_name="Deutsch",
     hero_alts=["Arigon Ramosaj nachts im Mantel, hinter ihm die Lichter von Zürich",
+               "Schwarzer Sportwagen und schwarzer Geländewagen in der Einfahrt eines modernen Hauses",
                "Arigon Ramosaj im Anzug vor einer Wand aus Lichtern",
-               "Arigon Ramosaj nachts in der Zürcher Innenstadt"],
+               "Dunkelgrüner Sportwagen in einer Garage"],
     hero_tag="@arigon.ramosaj · 4,7 Mio. Aufrufe in 30 Tagen",
     eyebrow="Das E-Book von Arigon Ramosaj",
     h1="Du machst alles richtig. Und kommst trotzdem nicht vorwärts.",
@@ -126,8 +127,9 @@ T["en"] = dict(
     og_alt="Arigon Ramosaj at night in a coat, next to the cover of Built Differently",
     lang_name="English",
     hero_alts=["Arigon Ramosaj at night in a coat, the lights of Zürich behind him",
+               "A black sports car and a black SUV in the driveway of a modern house",
                "Arigon Ramosaj in a suit in front of a wall of lights",
-               "Arigon Ramosaj at night in downtown Zürich"],
+               "A dark green sports car in a garage"],
     hero_tag="@arigon.ramosaj · 4.7M views in 30 days",
     eyebrow="The e-book by Arigon Ramosaj",
     h1="You do everything right. And you're still not getting ahead.",
@@ -212,8 +214,9 @@ T["sq"] = dict(
     og_alt="Arigon Ramosaj natën me pallto, pranë kopertinës së Built Differently",
     lang_name="Shqip",
     hero_alts=["Arigon Ramosaj natën me pallto, pas tij dritat e Zürichut",
+               "Një makinë sportive e zezë dhe një fuoristradë e zezë në hyrjen e një shtëpie moderne",
                "Arigon Ramosaj me kostum para një muri me drita",
-               "Arigon Ramosaj natën në qendër të Zürichut"],
+               "Një makinë sportive jeshile e errët në një garazh"],
     hero_tag="@arigon.ramosaj · 4,7 milionë shikime në 30 ditë",
     eyebrow="Libri elektronik i Arigon Ramosajt",
     h1="I bën të gjitha si duhet. E prapë nuk po ecën përpara.",

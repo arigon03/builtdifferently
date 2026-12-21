@@ -61,24 +61,24 @@ for i in (1, 2):
 
 # 7) Hero-Bilder: echtes Lifestyle aus dem Archiv, Format 4:5 (Wechselbilder oben)
 HERO = [
-    ('hero-baum',   f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/weihnachtsbaum-frontal.jpg', (60, 1950, 0, 1512), 56, 0.9),
     ('hero-licht',  f'{ARCHIV}/01_BESTE/zuerich-lichterwand-anzug.jpg',                    (0, 1890, 0, 1512), 46, 0.9),
-    ('hero-parade', f'{ARCHIV}/04_AUSWAHL_AUS_REST/2_Lifestyle/paradeplatz-ruecken-nacht.jpg', (60, 1950, 0, 1512), 56, 0.9),
 ]
 for name, src, (y0, y1, x0, x1), q, g in HERO:
     im = cv2.imread(src)[y0:y1, x0:x1]
     save(lift(im, g), name, [600, 800, 900], q_webp=q, q_jpg=72)
 
-# 7a) Titelbild hero-terrasse: Foto von Arigon im Chat (21.12.2026). Farben wie im Original, so will er es:
-# nicht aufhellen, Display-P3-Profil bleibt in den Dateien. assets/bd/hero-terrasse.jpg ist schon zugeschnitten,
-# der Leuchtschriftzug eines Warenhauses im Hintergrund ist entfernt (keine Logos).
+# 7a) Titelbilder aus Fotos, die Arigon im Chat geschickt hat (21.12.2026). Farben wie im Original, so will er es:
+# nicht aufhellen, das Display-P3-Profil bleibt in den Dateien. Die Vorlagen in assets/bd/ sind schon zugeschnitten
+# und bereinigt: kein Warenhaus-Schriftzug (terrasse), keine Hausnummer und kein lesbares Nummernschild (einfahrt),
+# keine Markenschilder an der Wand und kein Wappen auf dem Auto (garage).
 from PIL import Image
-src = Image.open('assets/bd/hero-terrasse.jpg'); icc = src.info.get('icc_profile')
-for tw in (600, 800, 900):
-    r = src.resize((tw, round(src.height * tw / src.width)), Image.LANCZOS)
-    r.save(f'{OUT}/hero-terrasse-{tw}.webp', 'WEBP', quality=76, method=6, icc_profile=icc)
-    if tw == 600:
-        r.save(f'{OUT}/hero-terrasse-600.jpg', 'JPEG', quality=74, progressive=True, icc_profile=icc)
+for name, q in (('hero-terrasse', 76), ('hero-einfahrt', 72), ('hero-garage', 76)):
+    src = Image.open(f'assets/bd/{name}.jpg'); icc = src.info.get('icc_profile')
+    for tw in (600, 800, 900):
+        r = src.resize((tw, round(src.height * tw / src.width)), Image.LANCZOS)
+        r.save(f'{OUT}/{name}-{tw}.webp', 'WEBP', quality=q, method=6, icc_profile=icc)
+        if tw == 600 and name == 'hero-terrasse':   # Ersatz-JPEG nur für das erste Bild
+            r.save(f'{OUT}/{name}-600.jpg', 'JPEG', quality=74, progressive=True, icc_profile=icc)
 
 # 8) Autorfoto: das bisherige echte Foto (assets/bd/autor.jpg), wie Arigon es will
 im = cv2.imread('assets/bd/autor.jpg')
