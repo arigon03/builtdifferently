@@ -206,6 +206,9 @@ details[open]>summary::after{content:"\2013"}
 .end{display:grid;justify-items:center;text-align:center;gap:12px}
 .end img{width:110px}
 .end .buy{width:100%%;margin-top:6px}
+.vid{margin:0;display:grid;gap:8px;justify-items:center}
+.vid video{display:block;width:min(260px,64vw);height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0B0A09;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+@media (min-width:900px){.vid video{width:290px}}
 .quote{margin-top:6px;font-style:italic;color:var(--soft)}
 /* Fuss */
 footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
@@ -445,10 +448,17 @@ def page(lang, preview=False):
  <div class="wrap"><p class="lbl">{e(t["faq_lbl"])}</p><div class="faq">{faq}</div></div>
 </section>'''
 
+    if t.get("end_video"):   # nur dort, wo das Video die passende Ausgabe zeigt (Deutsch)
+        end_media = (f'<figure class="vid"><video class="promo" muted playsinline loop preload="none" width="720" height="1280" '
+                     f'data-poster="{A}promo-poster.webp" aria-label="{e(t["end_video"])}"><source data-src="{A}promo-720.mp4" type="video/mp4"></video>'
+                     f'<figcaption class="small">{e(t["end_video_note"])}</figcaption></figure>')
+    else:
+        end_media = (f'<picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" '
+                     f'width="300" height="425" alt="{e(t["cover_alt"])}"></picture>')
     schluss = f'''
 <section id="schluss" class="sec alt">
  <div class="wrap end">
-  <picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt="{e(t["cover_alt"])}"></picture>
+  {end_media}
   <p class="lbl">{e(t["end_lbl"])}</p>
   <h2>{e(t["end_h2"])}</h2>
   {buyblock()}
@@ -462,6 +472,12 @@ def page(lang, preview=False):
         f'<a href="{home[l]}" hreflang="{l}" lang="{l}" data-lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{T[l]["lang_name"]}</a>'
         for l in ("de", "en", "sq"))
     script = '''<script>(function(){
+(function(){var v=document.querySelector("video.promo");if(!v)return;var src=v.querySelector("source[data-src]");
+var load=function(){if(v.hasAttribute("data-poster")){v.poster=v.getAttribute("data-poster");v.removeAttribute("data-poster")}if(src&&src.hasAttribute("data-src")){src.src=src.getAttribute("data-src");src.removeAttribute("data-src");v.load()}};
+var play=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){load();v.controls=true;return}
+if(!("IntersectionObserver" in window)){load();play();return}
+new IntersectionObserver(function(x){if(x[0].isIntersecting){load();play()}else if(!v.paused){v.pause()}},{rootMargin:"400px 0px"}).observe(v)})();
 var b=document.getElementById("leiste"),h=document.getElementById("herobuy"),z=document.getElementById("schluss");
 if(b&&h&&z&&"IntersectionObserver" in window){var hv=true,zv=false;var u=function(){var on=!hv&&!zv;b.classList.toggle("on",on);if(on){b.removeAttribute("inert")}else{b.setAttribute("inert","")}};
 new IntersectionObserver(function(x){hv=x[0].isIntersecting||x[0].boundingClientRect.top>0;u()}).observe(h);
