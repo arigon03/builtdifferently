@@ -9,7 +9,7 @@ Typografie: genau fünf Grössen (--t1 Titel, --t2 Zwischentitel, --t3 Text, --t
 import html, math, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from texte import T, REELS, HERO
+from texte import T, REELS, HERO, JOURNEY
 
 SITE = "https://builtdifferently.ch/"
 MAIL = "builtdifferently.book@gmail.com"
@@ -27,6 +27,40 @@ def fmt_views(n, lang):
         return {"de": m.replace(".", ",") + " Mio.", "en": m + "M", "sq": m.replace(".", ",") + " milionë"}[lang]
     ks = f"{n // 1000}" if n % 1000 == 0 else f"{math.floor(n / 100) / 10:.1f}"
     return {"de": ks.replace(".", ",") + " Tsd.", "en": ks + "K", "sq": ks.replace(".", ",") + " mijë"}[lang]
+
+
+def fmt_int(n, lang):
+    s = f"{n:,}"
+    return {"de": s.replace(",", "'"), "en": s, "sq": s.replace(",", ".")}[lang]
+
+
+def fmt_day(iso, t, long=False):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return (t["date_long"] if long else t["date_short"]).format(d=d, m=(t["months_long"] if long else t["months"])[m - 1])
+
+
+def spark(kind, lang, t, label):
+    """Kleiner Verlauf (Linie mit Fläche ab null) aus JOURNEY: Follower oder Aufrufe in 30 Tagen."""
+    import datetime
+    W, H, PL, PR, PT, PB = 160, 56, 6, 7, 8, 5
+    days = [datetime.date.fromisoformat(d) for d, _, _ in JOURNEY]
+    vals = [f if kind == "followers" else v for _, f, v in JOURNEY]
+    fmtv = (lambda n: fmt_int(n, lang)) if kind == "followers" else (lambda n: fmt_views(n, lang))
+    span = (days[-1] - days[0]).days or 1
+    top, base = max(vals), H - PB
+    pts = [(round(PL + (d - days[0]).days / span * (W - PL - PR), 1), round(base - v / top * (base - PT), 1),
+            fmt_day(d.isoformat(), t), fmtv(v)) for d, v in zip(days, vals)]
+    xy = " L".join(f"{x},{y}" for x, y, _, _ in pts)
+    xe, ye = pts[-1][0], pts[-1][1]
+    svg = (f'<svg viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">'
+           f'<line class="bl" x1="{PL}" x2="{W - PR}" y1="{base}" y2="{base}"/>'
+           f'<path class="sa" d="M{pts[0][0]},{base} L{xy} L{xe},{base} Z"/><path class="sl" d="M{xy}"/>'
+           f'<line class="sx" x1="{xe}" x2="{xe}" y1="{PT - 4}" y2="{base}"/>'
+           f'<circle class="sd" cx="{xe}" cy="{ye}" r="4"/><circle class="sh" cx="{xe}" cy="{ye}" r="4"/></svg>')
+    aria = t["journey_aria"].format(l=label, v0=pts[0][3], d0=fmt_day(days[0].isoformat(), t, True),
+                                    v1=pts[-1][3], d1=fmt_day(days[-1].isoformat(), t, True))
+    start = t["journey_from"].format(d=pts[0][2], v=pts[0][3])
+    return svg, aria, start, json.dumps([list(q) for q in pts], ensure_ascii=False)
 
 
 CSS = r"""
@@ -132,6 +166,19 @@ details[open]>summary::after{content:"\2013"}
 .stat{display:flex;align-items:baseline;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#101114}
 .stat b{font:600 var(--t2)/1.1 PF,Georgia,serif;color:var(--gold);min-width:6.4ch;font-variant-numeric:lining-nums tabular-nums}
 .stat span{font-size:var(--t4);color:var(--soft)}
+.stat.sp{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:12px}
+.st{display:grid;gap:3px;min-width:0}
+.st small{font-size:var(--t5);color:var(--muted);letter-spacing:.02em}
+.spk{position:relative;touch-action:pan-y;cursor:crosshair;border-radius:2px}
+.spk svg{display:block;width:100%%;height:auto;overflow:visible}
+.spk .bl{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.spk .sa{fill:var(--gold);opacity:.1}
+.spk .sl{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spk .sd,.spk .sh{fill:var(--gold);stroke:#101114;stroke-width:2;vector-effect:non-scaling-stroke}
+.spk .sx{stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke;visibility:hidden}
+.spk .sh{visibility:hidden}
+.spk:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ment{margin:14px 0 0;max-width:420px}
 .ment img{width:100%%;height:auto;border-radius:3px}
 .ment figcaption{margin-top:8px}
@@ -185,6 +232,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
  .stats{grid-template-columns:repeat(3,1fr)}
  .stat{display:block}
  .stat b{display:block;margin-bottom:6px}
+ .stat.sp{display:block}
+ .spk{margin-top:12px}
  .paket{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
  .paket .card{margin-top:0;position:sticky;top:24px}
  .autor{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
@@ -361,12 +410,22 @@ def page(lang, preview=False):
     reels = "".join(
         f'<div class="reel"><img loading="lazy" decoding="async" src="{A}reels/{img}.webp" width="400" height="500" alt="{e(REEL_ALT[lang].get(rid, "Reel"))}">'
         f'<span><b>{fmt_views(v, lang)}</b>{e(t["views"])}</span></div>' for rid, img, v in REELS)
-    stats = "".join(f'<li class="stat"><b>{e(n)}</b><span>{e(l)}</span></li>' for n, l in t["stats"])
+    def tile(n, l, kind):
+        if not kind:
+            return f'<li class="stat"><b>{e(n)}</b><span>{e(l)}</span></li>'
+        svg, aria, start, data = spark(kind, lang, t, l)
+        return (f'<li class="stat sp"><div class="st"><b>{e(n)}</b><span>{e(l)}</span><small>{e(start)}</small></div>'
+                f'<div class="spk" tabindex="0" role="img" aria-label="{e(aria)}" data-p="{e(data)}" data-f="{e(t["journey_from"])}">{svg}</div></li>')
+    stats = "".join(tile(*x) for x in t["stats"])
+    lbl_f, lbl_v = next(x[1] for x in t["stats"] if x[2] == "followers"), next(x[1] for x in t["stats"] if x[2] == "views")
+    jrows = "".join(f'<tr><td>{e(fmt_day(d, t, True))}</td><td>{e(fmt_int(f, lang))}</td><td>{e(fmt_views(v, lang))}</td></tr>' for d, f, v in JOURNEY)
+    jtable = (f'<div class="sr"><table><caption>{e(t["journey_cap"])}</caption><thead><tr><th>{e(t["journey_date"])}</th>'
+              f'<th>{e(lbl_f)}</th><th>{e(lbl_v)}</th></tr></thead><tbody>{jrows}</tbody></table></div>')
     reach = f'''
 <section id="reichweite" class="sec">
  <div class="wrap"><div class="hd"><p class="lbl">{e(t["reach_lbl"])}</p><h2>{e(t["reach_h2"])}</h2></div></div>
- <div class="wrap"><ul class="stats">{stats}</ul>
-  <figure class="ment"><img loading="lazy" decoding="async" src="{A}story-erwaehnungen.webp" width="588" height="394" alt="{e(t["share_alt"])}"><figcaption class="small">{e(t["share_txt"])}</figcaption></figure></div>
+ <div class="wrap"><ul class="stats">{stats}</ul>{jtable}
+  <figure class="ment"><img loading="lazy" decoding="async" src="{A}story-erwaehnungen.webp" width="512" height="342" alt="{e(t["share_alt"])}"><figcaption class="small">{e(t["share_txt"])}</figcaption></figure></div>
  <div class="rail reels" tabindex="0" aria-label="Reels">{reels}</div>
  <div class="wrap"><p class="small note">{e(t["reach_note"])}</p></div>
 </section>'''
@@ -415,6 +474,17 @@ if(still||sl.length<2)return;
 var go=function(){s.classList.add("go");Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")});
 setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},3000)};
 if(document.readyState==="complete"){go()}else{window.addEventListener("load",go)}
+})();</script>''' + '''<script>(function(){
+var ks=document.querySelectorAll(".spk");Array.prototype.forEach.call(ks,function(k){var p;try{p=JSON.parse(k.getAttribute("data-p"))}catch(x){return}
+var sv=k.querySelector("svg"),W=sv.viewBox.baseVal.width,cx=k.querySelector(".sx"),ch=k.querySelector(".sh"),o=k.parentNode.querySelector(".st small"),d0=o.textContent,f=k.getAttribute("data-f"),i=-1,tm=0;
+var show=function(j){i=j;var q=p[j];cx.setAttribute("x1",q[0]);cx.setAttribute("x2",q[0]);cx.style.visibility="visible";ch.setAttribute("cx",q[0]);ch.setAttribute("cy",q[1]);ch.style.visibility="visible";o.textContent=f.replace("{d}",q[2]).replace("{v}",q[3])};
+var hide=function(){i=-1;cx.style.visibility="hidden";ch.style.visibility="hidden";o.textContent=d0};
+var near=function(ev){var r=sv.getBoundingClientRect(),vx=(ev.clientX-r.left)/r.width*W,b=0,m=1e9;for(var j=0;j<p.length;j++){var dd=Math.abs(p[j][0]-vx);if(dd<m){m=dd;b=j}}return b};
+k.addEventListener("pointermove",function(ev){clearTimeout(tm);show(near(ev))});
+k.addEventListener("pointerdown",function(ev){clearTimeout(tm);show(near(ev))});
+k.addEventListener("pointerleave",function(ev){if(ev.pointerType==="mouse"){hide()}else{tm=setTimeout(hide,2500)}});
+k.addEventListener("focus",function(){show(i<0?p.length-1:i)});k.addEventListener("blur",hide);
+k.addEventListener("keydown",function(ev){if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){ev.preventDefault();var j=(i<0?p.length-1:i)+(ev.key==="ArrowRight"?1:-1);show(Math.max(0,Math.min(p.length-1,j)))}else if(ev.key==="Escape"){hide()}})})
 })();</script>'''
     foot = f'''
 <footer><div class="wrap">
