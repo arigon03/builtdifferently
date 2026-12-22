@@ -67,8 +67,9 @@ CSS = r"""
 @font-face{font-family:PF;src:url(%(F)splayfair-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:OS;src:url(%(F)soswald-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--bg:#0A0A0B;--bg2:#131315;--line:#29292D;--text:#F1EBDF;--soft:#C9C1B2;--muted:#938C80;--gold:#C9A227;--gold2:#DDB945;
---t1:28px;--t2:22px;--t3:16px;--t4:13.5px;--t5:11px;
---g:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));--max:1100px;color-scheme:dark}
+--title:24px;--text:16px;--small:13px;
+--t1:var(--title);--t2:var(--title);--t3:var(--text);--t4:var(--small);--t5:var(--small);
+--g:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));--max:980px;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%%;text-size-adjust:100%%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t3)/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -79,13 +80,14 @@ h1,h2{margin:0;font-family:PF,Georgia,"Times New Roman",serif;font-weight:600;te
 h1{font-size:var(--t1);line-height:1.15}
 h2{font-size:var(--t2);line-height:1.22}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
-.lbl{font:500 var(--t5)/1.3 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+@media (min-width:600px) and (max-width:899px){body{max-width:640px;margin:0 auto}}
+.lbl{font:500 var(--t5)/1.3 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .small{font-size:var(--t4);line-height:1.5;color:var(--muted)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#000;padding:10px 14px;z-index:99}
 .skip:focus{left:8px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;background:var(--gold);color:#0A0A0B;font:500 var(--t4)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:3px;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .btn:hover{background:var(--gold2)}
-.btn span{font:400 17px/1 system-ui,sans-serif;letter-spacing:0}
+.btn span{font:400 var(--t3)/1 system-ui,sans-serif;letter-spacing:0}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .buy{display:grid;gap:8px;margin-top:20px;max-width:440px}
 .buy .small{text-align:center}
@@ -93,7 +95,7 @@ h2{font-size:var(--t2);line-height:1.22}
 .ck::after{content:"";position:absolute;left:4.5px;top:3.5px;width:5px;height:3px;border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(-45deg)}
 /* Kopf */
 .top{display:flex;align-items:center;height:52px}
-.mark{font:500 var(--t5)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.mark{font:500 var(--t5)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:var(--text)}
 /* Hero mit Wechselbildern */
 .show{position:relative;overflow:hidden;background:#111;height:clamp(180px,calc(100vh - 400px),520px)}
 @supports (height:1svh){.show{height:clamp(180px,calc(100svh - 400px),520px)}}
@@ -118,7 +120,7 @@ h2{font-size:var(--t2);line-height:1.22}
 .hd{display:grid;gap:10px;max-width:720px}
 /* Montag 06:00 */
 .pain{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;max-width:720px}
-.pain li{font:600 var(--t2)/1.3 PF,Georgia,serif;padding-left:16px;border-left:2px solid var(--line)}
+.pain li{font:600 var(--t3)/1.45 PF,Georgia,serif;padding-left:16px;border-left:2px solid var(--line)}
 .pain__end{margin-top:22px;max-width:640px;color:var(--soft)}
 .pain__end strong{color:var(--gold);font-weight:600}
 /* Schienen zum Wischen */
@@ -133,7 +135,7 @@ h2{font-size:var(--t2);line-height:1.22}
 .acc{margin-top:14px;border:1px solid var(--line);border-radius:3px;background:var(--bg2)}
 .acc>summary{list-style:none;cursor:pointer;position:relative;padding:14px 44px 14px 14px;font:500 var(--t4)/1.3 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 summary::-webkit-details-marker{display:none}
-.acc>summary::after,.faq summary::after{content:"+";position:absolute;right:14px;top:50%%;transform:translateY(-50%%);font:300 22px/1 system-ui,sans-serif;color:var(--gold)}
+.acc>summary::after,.faq summary::after{content:"+";position:absolute;right:14px;top:50%%;transform:translateY(-50%%);font:400 var(--t3)/1 system-ui,sans-serif;color:var(--gold)}
 details[open]>summary::after{content:"\2013"}
 .acc__in{padding:0 14px 14px}
 .parts{list-style:none;padding:0;margin:0}
@@ -166,7 +168,7 @@ details[open]>summary::after{content:"\2013"}
 .stat{display:flex;align-items:baseline;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#101114}
 .stat b{font:600 var(--t2)/1.1 PF,Georgia,serif;color:var(--gold);min-width:6.4ch;font-variant-numeric:lining-nums tabular-nums}
 .stat span{font-size:var(--t4);color:var(--soft)}
-.stat.sp{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:12px}
+.stat.sp{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,34vw,128px);align-items:center;gap:12px}
 .st{display:grid;gap:3px;min-width:0}
 .st small{font-size:var(--t5);color:var(--muted);letter-spacing:.02em}
 .spk{position:relative;touch-action:pan-y;cursor:crosshair;border-radius:2px}
@@ -196,7 +198,7 @@ details[open]>summary::after{content:"\2013"}
 .seal span{display:block;margin-top:3px;font:500 var(--t5)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .gar__t{flex:1 1 240px;display:grid;gap:10px}
 .gar__t p{color:var(--soft)}
-.sign{font:600 var(--t2)/1 PF,Georgia,serif;font-style:italic;color:var(--gold)}
+.sign{font:600 var(--t3)/1 PF,Georgia,serif;font-style:italic;color:var(--gold)}
 /* Fragen */
 .faq{margin-top:14px;border-top:1px solid var(--line);max-width:780px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -211,7 +213,7 @@ details[open]>summary::after{content:"\2013"}
 /* Fuss */
 footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
 .fl{display:flex;flex-wrap:wrap;gap:4px 16px}
-.fl a{text-decoration:none;font:500 var(--t5)/2.2 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.fl a{text-decoration:none;font:500 var(--t5)/2.2 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .fl a[aria-current]{color:var(--gold)}
 .fn{margin-top:12px}
 /* Kaufleiste unten (Handy) */
@@ -220,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
 .bar .small{color:var(--soft)}
 .bar .btn{min-height:44px;padding:0 16px;white-space:nowrap}
 @media (min-width:900px){
- :root{--t1:44px;--t2:30px;--t3:17px;--t4:14px}
+ :root{--title:34px;--text:17px;--small:13.5px}
  .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:var(--max);margin:0 auto;padding:8px var(--gr) 80px var(--g)}
  .show{order:2;height:600px;border-radius:4px}
  .bars{left:16px;right:16px}
