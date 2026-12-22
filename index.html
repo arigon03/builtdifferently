@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var k="bd-lang",s=null,q=location.search.match(/[?&]lang=(de|en|sq)(&|$)/);try{if(q){localStorage.setItem(k,q[1]);s=q[1]}else{s=localStorage.getItem(k)}}catch(e){s=q?q[1]:null}if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;var t=s;if(!t){var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];var f=String(L[0]||"").toLowerCase();t=/^de/.test(f)?"de":/^sq/.test(f)?"sq":"en"}if(t!=="de"){location.replace("/"+t+"/"+location.search+location.hash)}})();</script>
+<script>(function(){var k="bd-lang",s=null,q=location.search.match(/[?&]lang=(de|en|sq)(&|$)/);try{if(q){localStorage.setItem(k,q[1]);s=q[1]}else{s=localStorage.getItem(k)}}catch(e){s=q?q[1]:null}if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;var t=s;if(!t){var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<L.length&&!t;i++){var f=String(L[i]||"").toLowerCase();t=/^(de|gsw)/.test(f)?"de":/^sq/.test(f)?"sq":/^en/.test(f)?"en":null}if(!t){t="en"}}if(t!=="de"){location.replace("/"+t+"/"+location.search+location.hash)}})();</script>
 <title>Built Differently | Das E-Book von Arigon Ramosaj</title>
 
 <meta name="description" content="Du machst alles richtig und kommst trotzdem nicht vorwärts? Das E-Book von Arigon Ramosaj erklärt, was dir Schule, Bank und Chef nie erklärt haben. 157 Seiten, PDF, CHF 39, 60 Tage Geld zurück.">
@@ -62,7 +62,7 @@
    <details class="acc"><summary>Was in den 7 Teilen steht</summary><div class="acc__in"><ol class="parts"><li><i>I</i><div><b>Die Matrix ist kein Film</b><span>Wer von deiner Müdigkeit lebt. Kein Komplott, ein Anreizsystem.</span></div></li><li><i>II</i><div><b>Die Schule war nie für dich gebaut</b><span>Warum im einen Quartier 68 Prozent eine Matura machen und im Nachbarquartier 24.</span></div></li><li><i>III</i><div><b>Das Geld, das aus Nichts kommt</b><span>1971, die Goldbindung des Frankens bis 1999 und die Steuer, die keiner Steuer nennt.</span></div></li><li><i>IV</i><div><b>Die Angestellten-Falle</b><span>Warum ein fester Job bedeutet: ein einziger Kunde.</span></div></li><li><i>V</i><div><b>Der Ausbruch</b><span>Vier Skills, die zählen. Die ersten 1000 Franken. Was Selbständigkeit in der Schweiz wirklich kostet.</span></div></li><li><i>VI</i><div><b>Der Mann im Spiegel</b><span>Du wirst eingeordnet, bevor du den Mund aufmachst. Passform, Stoff, Farbe und zwölf Teile, die reichen.</span></div></li><li><i>VII</i><div><b>Der Kodex</b><span>Disziplin, dein Kreis, dein Wort. Und wofür du das alles machst.</span></div></li></ol></div></details>
   </div>
   <div class="card">
-   <div class="card__top"><picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt=""></picture>
+   <div class="card__top"><picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Buchcover von Built Differently"></picture>
    <div><p class="price">CHF 39</p><p class="small">Einmal zahlen. Kein Abo. In der EU: EUR 39.</p></div></div>
    <div class="buy"><a class="btn" href="https://www.checkout-ds24.com/product/752800" data-kauf rel="noopener">Buch holen · CHF 39 <span aria-hidden="true">→</span></a></div>
    <ul class="ticks"><li><span class="ck" aria-hidden="true"></span>Sofort als PDF auf deinem Handy</li><li><span class="ck" aria-hidden="true"></span>60 Tage Geld-zurück-Garantie</li></ul>
@@ -102,7 +102,7 @@
 </section>
 <section id="schluss" class="sec alt">
  <div class="wrap end">
-  <picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Built Differently"></picture>
+  <picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Buchcover von Built Differently"></picture>
   <p class="lbl">Built Differently</p>
   <h2>Du hast bis hier gelesen. Das ist schon ein Unterschied.</h2>
   <div class="buy"><a class="btn" href="https://www.checkout-ds24.com/product/752800" data-kauf rel="noopener">Buch holen · CHF 39 <span aria-hidden="true">→</span></a><p class="small">PDF sofort aufs Handy · 60 Tage Geld zurück</p></div>
@@ -122,12 +122,12 @@ if(b&&h&&z&&"IntersectionObserver" in window){var hv=true,zv=false;var u=functio
 new IntersectionObserver(function(x){hv=x[0].isIntersecting||x[0].boundingClientRect.top>0;u()}).observe(h);
 new IntersectionObserver(function(x){zv=x[0].isIntersecting;u()}).observe(z)}
 document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest("a[data-lang]");if(a){try{localStorage.setItem("bd-lang",a.getAttribute("data-lang"))}catch(x){}}});
-var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,on=false;
 var mark=function(){for(var i=0;i<br.length;i++){br[i].className=i<n?"done":(i===n&&!still?"run":"")}};mark();
-if(still||sl.length<2)return;
-var go=function(){s.classList.add("go");Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")});
+if(sl.length<2)return;
+var go=function(){if(on)return;on=true;if(!still){s.classList.add("go")}setTimeout(function(){Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")})},700);
 setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},3000)};
-if(document.readyState==="complete"){go()}else{window.addEventListener("load",go)}
+var f0=sl[0].querySelector("img");if(!f0||f0.complete){go()}else{f0.addEventListener("load",go);f0.addEventListener("error",go);setTimeout(go,2500)}
 })();</script><script>(function(){
 var ks=document.querySelectorAll(".spk");Array.prototype.forEach.call(ks,function(k){var p;try{p=JSON.parse(k.getAttribute("data-p"))}catch(x){return}
 var sv=k.querySelector("svg"),W=sv.viewBox.baseVal.width,cx=k.querySelector(".sx"),ch=k.querySelector(".sh"),o=k.parentNode.querySelector(".st small"),d0=o.textContent,f=k.getAttribute("data-f"),i=-1,tm=0;

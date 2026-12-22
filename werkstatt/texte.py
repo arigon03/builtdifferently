@@ -102,6 +102,7 @@ T["de"] = dict(
     links_lbl=["Shop", "Autovermietung", "Instagram", "E-Mail"],
     # Reichweite
     reach_lbl="Reichweite",
+    cover_alt="Buchcover von Built Differently",
     reach_h2="Über 5,3 Millionen Aufrufe in 30 Tagen.",
     stats=[("5'381'724", "Aufrufe in 30 Tagen", "views"), ("8'848", "Follower", "followers"), ("652'996", "Interaktionen in 30 Tagen", None)],
     months=["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
@@ -200,6 +201,7 @@ T["en"] = dict(
                "Screenshot: Shopify notifications from Okrelaxi, orders #1197 to #1201"],
     links_lbl=["Shop", "Car rental", "Instagram", "Email"],
     reach_lbl="Reach",
+    cover_alt="Built Differently book cover",
     reach_h2="Over 5.3 million views in 30 days.",
     stats=[("5,381,724", "Views in 30 days", "views"), ("8,848", "Followers", "followers"), ("652,996", "Interactions in 30 days", None)],
     months=["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -295,6 +297,7 @@ T["sq"] = dict(
                "Screenshot: njoftime Shopify nga Okrelaxi, porositë #1197 deri #1201"],
     links_lbl=["Dyqani", "Makina me qira", "Instagram", "E-mail"],
     reach_lbl="Shikime",
+    cover_alt="Kopertina e librit Built Differently",
     reach_h2="Mbi 5,3 milionë shikime në 30 ditë.",
     stats=[("5.381.724", "Shikime në 30 ditë", "views"), ("8.848", "Ndjekës", "followers"), ("652.996", "Ndërveprime në 30 ditë", None)],
     months=["jan.", "shk.", "mar.", "pri.", "maj", "qer.", "korr.", "gush.", "sht.", "tet.", "nën.", "dhj."],

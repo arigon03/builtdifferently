@@ -62,7 +62,7 @@
    <details class="acc"><summary>Çka ka në 7 pjesët</summary><div class="acc__in"><ol class="parts"><li><i>I</i><div><b>Matrix nuk është film</b><span>Kush jeton nga lodhja jote. Jo komplot, por një sistem nxitjesh.</span></div></li><li><i>II</i><div><b>Shkolla nuk u ndërtua kurrë për ty</b><span>Pse në një lagje 68 për qind e bëjnë maturën, e në lagjen fqinje 24.</span></div></li><li><i>III</i><div><b>Paratë që vijnë nga asgjëja</b><span>1971, lidhja e frangës me arin deri më 1999 dhe tatimi që askush s&#x27;e quan tatim.</span></div></li><li><i>IV</i><div><b>Kurthi i punëmarrësit</b><span>Pse një punë e përhershme do të thotë: një klient i vetëm.</span></div></li><li><i>V</i><div><b>Arratisja</b><span>Katër skills që kanë rëndësi. 1000 frangat e para. Sa kushton vërtet puna e pavarur në Zvicër.</span></div></li><li><i>VI</i><div><b>Burri në pasqyrë</b><span>Të vendosin në një kuti para se ta hapësh gojën. Masa, stofi, ngjyra dhe dymbëdhjetë pjesë që mjaftojnë.</span></div></li><li><i>VII</i><div><b>Kodi</b><span>Disiplina, rrethi yt, fjala jote. Dhe për çka i bën të gjitha këto.</span></div></li></ol></div></details>
   </div>
   <div class="card">
-   <div class="card__top"><picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt=""></picture>
+   <div class="card__top"><picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Kopertina e librit Built Differently"></picture>
    <div><p class="price">CHF 39</p><p class="small">Paguan një herë. Pa abonim. Në BE: EUR 39.</p></div></div>
    <div class="buy"><a class="btn" href="https://www.checkout-ds24.com/product/752800" data-kauf rel="noopener">Merre librin · CHF 39 <span aria-hidden="true">→</span></a></div>
    <ul class="ticks"><li><span class="ck" aria-hidden="true"></span>PDF menjëherë në telefonin tënd</li><li><span class="ck" aria-hidden="true"></span>60 ditë garanci kthimi parash</li></ul>
@@ -102,7 +102,7 @@
 </section>
 <section id="schluss" class="sec alt">
  <div class="wrap end">
-  <picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Built Differently"></picture>
+  <picture><source type="image/webp" srcset="/assets/v2/cover-300.webp"><img loading="lazy" src="/assets/v2/cover-300.jpg" width="300" height="425" alt="Kopertina e librit Built Differently"></picture>
   <p class="lbl">Built Differently</p>
   <h2>E lexove deri këtu. Ky është tashmë një ndryshim.</h2>
   <div class="buy"><a class="btn" href="https://www.checkout-ds24.com/product/752800" data-kauf rel="noopener">Merre librin · CHF 39 <span aria-hidden="true">→</span></a><p class="small">PDF menjëherë · 60 ditë garanci kthimi parash</p></div>
@@ -122,12 +122,12 @@ if(b&&h&&z&&"IntersectionObserver" in window){var hv=true,zv=false;var u=functio
 new IntersectionObserver(function(x){hv=x[0].isIntersecting||x[0].boundingClientRect.top>0;u()}).observe(h);
 new IntersectionObserver(function(x){zv=x[0].isIntersecting;u()}).observe(z)}
 document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest("a[data-lang]");if(a){try{localStorage.setItem("bd-lang",a.getAttribute("data-lang"))}catch(x){}}});
-var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,on=false;
 var mark=function(){for(var i=0;i<br.length;i++){br[i].className=i<n?"done":(i===n&&!still?"run":"")}};mark();
-if(still||sl.length<2)return;
-var go=function(){s.classList.add("go");Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")});
+if(sl.length<2)return;
+var go=function(){if(on)return;on=true;if(!still){s.classList.add("go")}setTimeout(function(){Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")})},700);
 setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},3000)};
-if(document.readyState==="complete"){go()}else{window.addEventListener("load",go)}
+var f0=sl[0].querySelector("img");if(!f0||f0.complete){go()}else{f0.addEventListener("load",go);f0.addEventListener("error",go);setTimeout(go,2500)}
 })();</script><script>(function(){
 var ks=document.querySelectorAll(".spk");Array.prototype.forEach.call(ks,function(k){var p;try{p=JSON.parse(k.getAttribute("data-p"))}catch(x){return}
 var sv=k.querySelector("svg"),W=sv.viewBox.baseVal.width,cx=k.querySelector(".sx"),ch=k.querySelector(".sh"),o=k.parentNode.querySelector(".st small"),d0=o.textContent,f=k.getAttribute("data-f"),i=-1,tm=0;

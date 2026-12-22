@@ -282,7 +282,8 @@ def page(lang, preview=False):
                     'try{if(q){localStorage.setItem(k,q[1]);s=q[1]}else{s=localStorage.getItem(k)}}catch(e){s=q?q[1]:null}'
                     'if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;var t=s;'
                     'if(!t){var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];'
-                    'var f=String(L[0]||"").toLowerCase();t=/^de/.test(f)?"de":/^sq/.test(f)?"sq":"en"}'
+                    'for(var i=0;i<L.length&&!t;i++){var f=String(L[i]||"").toLowerCase();t=/^(de|gsw)/.test(f)?"de":/^sq/.test(f)?"sq":/^en/.test(f)?"en":null}'
+                    'if(!t){t="en"}}'
                     'if(t!=="de"){location.replace("/"+t+"/"+location.search+location.hash)}})();</script>')
     css = " ".join(line.strip() for line in (CSS % {"F": A + "fonts/"}).strip().splitlines())
     first, pos0 = HERO[0]
@@ -376,7 +377,7 @@ def page(lang, preview=False):
    <details class="acc"><summary>{e(t["parts_summary"])}</summary><div class="acc__in"><ol class="parts">{parts}</ol></div></details>
   </div>
   <div class="card">
-   <div class="card__top"><picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt=""></picture>
+   <div class="card__top"><picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt="{e(t["cover_alt"])}"></picture>
    <div><p class="price">{e(t["price"])}</p><p class="small">{e(t["price_note"])}</p></div></div>
    {buyblock(sub="")}
    <ul class="ticks">{"".join(f"<li>{ck}{e(x)}</li>" for x in t["price_ticks"])}</ul>
@@ -447,7 +448,7 @@ def page(lang, preview=False):
     schluss = f'''
 <section id="schluss" class="sec alt">
  <div class="wrap end">
-  <picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt="Built Differently"></picture>
+  <picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt="{e(t["cover_alt"])}"></picture>
   <p class="lbl">{e(t["end_lbl"])}</p>
   <h2>{e(t["end_h2"])}</h2>
   {buyblock()}
@@ -466,12 +467,12 @@ if(b&&h&&z&&"IntersectionObserver" in window){var hv=true,zv=false;var u=functio
 new IntersectionObserver(function(x){hv=x[0].isIntersecting||x[0].boundingClientRect.top>0;u()}).observe(h);
 new IntersectionObserver(function(x){zv=x[0].isIntersecting;u()}).observe(z)}
 document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest("a[data-lang]");if(a){try{localStorage.setItem("bd-lang",a.getAttribute("data-lang"))}catch(x){}}});
-var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var s=document.getElementById("show");if(!s)return;var sl=s.querySelectorAll(".slide"),br=s.querySelectorAll(".bars i"),n=0,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,on=false;
 var mark=function(){for(var i=0;i<br.length;i++){br[i].className=i<n?"done":(i===n&&!still?"run":"")}};mark();
-if(still||sl.length<2)return;
-var go=function(){s.classList.add("go");Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")});
+if(sl.length<2)return;
+var go=function(){if(on)return;on=true;if(!still){s.classList.add("go")}setTimeout(function(){Array.prototype.forEach.call(s.querySelectorAll("img[data-srcset]"),function(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")})},700);
 setInterval(function(){sl[n].classList.remove("on");n=(n+1)%sl.length;if(n===0){for(var i=0;i<br.length;i++){br[i].className=""}void s.offsetWidth}sl[n].classList.add("on");mark()},3000)};
-if(document.readyState==="complete"){go()}else{window.addEventListener("load",go)}
+var f0=sl[0].querySelector("img");if(!f0||f0.complete){go()}else{f0.addEventListener("load",go);f0.addEventListener("error",go);setTimeout(go,2500)}
 })();</script>''' + '''<script>(function(){
 var ks=document.querySelectorAll(".spk");Array.prototype.forEach.call(ks,function(k){var p;try{p=JSON.parse(k.getAttribute("data-p"))}catch(x){return}
 var sv=k.querySelector("svg"),W=sv.viewBox.baseVal.width,cx=k.querySelector(".sx"),ch=k.querySelector(".sh"),o=k.parentNode.querySelector(".st small"),d0=o.textContent,f=k.getAttribute("data-f"),i=-1,tm=0;
