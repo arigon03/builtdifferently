@@ -207,7 +207,6 @@ details[open]>summary::after{content:"\2013"}
 .end img{width:110px}
 .end .buy{width:100%%;margin-top:6px}
 .vid{margin:0;display:grid;gap:8px;justify-items:center}
-.vid figcaption{text-wrap:balance}
 .vid video{display:block;width:min(260px,64vw);height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0B0A09;box-shadow:0 18px 48px rgba(0,0,0,.5)}
 @media (min-width:900px){.vid video{width:290px}}
 .quote{margin-top:6px;font-style:italic;color:var(--soft)}
@@ -452,7 +451,7 @@ def page(lang, preview=False):
     if t.get("end_video"):   # Video mit dem Cover und der Seite der jeweiligen Ausgabe
         end_media = (f'<figure class="vid"><video class="promo" muted playsinline loop preload="none" width="720" height="1280" '
                      f'data-poster="{A}promo-{lang}.webp" aria-label="{e(t["end_video"])}"><source data-src="{A}promo-{lang}.mp4" type="video/mp4"></video>'
-                     f'<figcaption class="small">{e(t["end_video_note"])}</figcaption></figure>')
+                     f'</figure>')
     else:
         end_media = (f'<picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" '
                      f'width="300" height="425" alt="{e(t["cover_alt"])}"></picture>')
