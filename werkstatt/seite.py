@@ -120,7 +120,7 @@ h2{font-size:var(--t2);line-height:1.22}
 .hd{display:grid;gap:10px;max-width:720px}
 /* Montag 06:00 */
 .pain{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;max-width:720px}
-.pain li{font:600 var(--t3)/1.45 PF,Georgia,serif;padding-left:16px;border-left:2px solid var(--line)}
+.pain li{font:600 var(--t2)/1.3 PF,Georgia,serif;text-wrap:balance;padding-left:16px;border-left:2px solid var(--line)}
 .pain__end{margin-top:22px;max-width:640px;color:var(--soft)}
 .pain__end strong{color:var(--gold);font-weight:600}
 /* Schienen zum Wischen */
