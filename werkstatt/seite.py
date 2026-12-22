@@ -67,7 +67,7 @@ CSS = r"""
 @font-face{font-family:PF;src:url(%(F)splayfair-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:OS;src:url(%(F)soswald-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--bg:#0A0A0B;--bg2:#131315;--line:#29292D;--text:#F1EBDF;--soft:#C9C1B2;--muted:#938C80;--gold:#C9A227;--gold2:#DDB945;
---title:24px;--text:16px;--small:13px;
+--title:22px;--text:16px;--small:13px;
 --t1:var(--title);--t2:var(--title);--t3:var(--text);--t4:var(--small);--t5:var(--small);
 --g:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));--max:980px;color-scheme:dark}
 *{box-sizing:border-box}
@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
 .bar .small{color:var(--soft)}
 .bar .btn{min-height:44px;padding:0 16px;white-space:nowrap}
 @media (min-width:900px){
- :root{--title:34px;--text:17px;--small:13.5px}
+ :root{--title:30px;--text:17px;--small:13.5px}
  .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:var(--max);margin:0 auto;padding:8px var(--gr) 80px var(--g)}
  .show{order:2;height:600px;border-radius:4px}
  .bars{left:16px;right:16px}
