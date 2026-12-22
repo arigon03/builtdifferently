@@ -85,9 +85,11 @@ for name, q in (('hero-terrasse', 76), ('hero-einfahrt', 72), ('hero-vorfahrt', 
 # und der Shopify-Screenshot mit den Bestellungen #1079 bis #1083 (Farbprofil bleibt)
 im = Image.open('assets/bd/story-erwaehnungen.png').convert('RGB')
 im.save(f'{OUT}/story-erwaehnungen.webp', 'WEBP', quality=80, method=6)
-src = Image.open('assets/bd/okrelaxi/bestellungen-3.jpg'); icc = src.info.get('icc_profile')
-r = src.resize((700, round(src.height * 700 / src.width)), Image.LANCZOS)
-r.save(f'{OUT}/okrelaxi-3.webp', 'WEBP', quality=74, method=6, icc_profile=icc)
+# Shopify-Screenshots mit Bestellungen #1079–#1083 (3) und #1197–#1201 (4, neuster, von Arigon am 22.12.2026)
+for i in (3, 4):
+    src = Image.open(f'assets/bd/okrelaxi/bestellungen-{i}.jpg'); icc = src.info.get('icc_profile')
+    r = src.resize((700, round(src.height * 700 / src.width)), Image.LANCZOS)
+    r.save(f'{OUT}/okrelaxi-{i}.webp', 'WEBP', quality=74, method=6, icc_profile=icc)
 
 # 8) Autorfoto: das bisherige echte Foto (assets/bd/autor.jpg), wie Arigon es will
 im = cv2.imread('assets/bd/autor.jpg')

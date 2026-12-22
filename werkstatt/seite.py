@@ -352,7 +352,7 @@ def page(lang, preview=False):
    <details class="acc"><summary>{e(t["check_summary"])}</summary><div class="acc__in">
     <div class="links">{linkhtml}</div>
     <p class="small" style="margin-top:12px">{e(t["proof_txt"])}</p>
-    <div class="proof"><img class="wide" loading="lazy" decoding="async" src="{A}okrelaxi-3.webp" width="700" height="839" alt="{e(t["proof_alts"][2])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-1.webp" width="420" height="733" alt="{e(t["proof_alts"][0])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-2.webp" width="420" height="733" alt="{e(t["proof_alts"][1])}"></div>
+    <div class="proof"><img class="wide" loading="lazy" decoding="async" src="{A}okrelaxi-4.webp" width="700" height="1062" alt="{e(t["proof_alts"][2])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-1.webp" width="420" height="733" alt="{e(t["proof_alts"][0])}"><img loading="lazy" decoding="async" src="{A}okrelaxi-2.webp" width="420" height="733" alt="{e(t["proof_alts"][1])}"></div>
    </div></details>
   </div>
  </div>
