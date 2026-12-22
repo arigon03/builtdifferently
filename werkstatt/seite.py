@@ -181,9 +181,6 @@ details[open]>summary::after{content:"\2013"}
 .spk .sh{visibility:hidden}
 .spk:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.ment{margin:14px 0 0;max-width:420px}
-.ment img{width:100%%;height:auto;border-radius:3px}
-.ment figcaption{margin-top:8px}
 /* Reels */
 .reels{grid-auto-columns:min(40%%,170px);gap:10px}
 .reel{position:relative;border-radius:3px;overflow:hidden;background:#181B20}
@@ -426,8 +423,7 @@ def page(lang, preview=False):
     reach = f'''
 <section id="reichweite" class="sec">
  <div class="wrap"><div class="hd"><p class="lbl">{e(t["reach_lbl"])}</p><h2>{e(t["reach_h2"])}</h2></div></div>
- <div class="wrap"><ul class="stats">{stats}</ul>{jtable}
-  <figure class="ment"><img loading="lazy" decoding="async" src="{A}story-erwaehnungen.webp" width="512" height="342" alt="{e(t["share_alt"])}"><figcaption class="small">{e(t["share_txt"])}</figcaption></figure></div>
+ <div class="wrap"><ul class="stats">{stats}</ul>{jtable}</div>
  <div class="rail reels" tabindex="0" aria-label="Reels">{reels}</div>
  <div class="wrap"><p class="small note">{e(t["reach_note"])}</p></div>
 </section>'''
