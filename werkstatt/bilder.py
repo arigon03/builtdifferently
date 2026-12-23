@@ -95,4 +95,11 @@ for i in (3, 4):
 im = cv2.imread('assets/bd/autor.jpg')
 save(im, 'autor-alt', [600, 900], q_webp=70, q_jpg=78)
 
+# 9) «Montag, 06:00»: vier KI-Fotos (Higgsfield, 23.12.2026) nach Arigons Rückenfotos, von ihm so gewünscht. Bildschirme von Hand
+# eingesetzt: Wecker und Konto je Sprache, Feed ohne Logo. Vorlagen 1080x1920 in assets/bd/montag/
+for src in sorted(glob.glob('assets/bd/montag/*.jpg')):
+    im = Image.open(src)
+    for tw in (400, 600):
+        im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS).save(f'{OUT}/{os.path.basename(src)[:-4]}-{tw}.webp', 'WEBP', quality=76, method=6)
+
 print('fertig')

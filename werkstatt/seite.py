@@ -118,9 +118,12 @@ h2{font-size:var(--t2);line-height:1.22}
 .sec{padding:52px 0;border-top:1px solid var(--line)}
 .alt{background:#0E0E10}
 .hd{display:grid;gap:10px;max-width:720px}
-/* Montag 06:00 */
-.pain{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;max-width:720px}
-.pain li{font:600 var(--t2)/1.3 PF,Georgia,serif;text-wrap:balance;padding-left:16px;border-left:2px solid var(--line)}
+/* Montag 06:00: vier Fotos, jedes mit seiner Zeile */
+.pain{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.pain li{min-width:0}
+.pain img{width:100%%;aspect-ratio:9/16;object-fit:cover;background:#101114;border-radius:3px}
+.pain p{margin-top:10px;font:600 var(--t3)/1.35 PF,Georgia,serif;text-wrap:pretty}
+.pain span{display:block}
 .pain__end{margin-top:22px;max-width:640px;color:var(--soft)}
 .pain__end strong{color:var(--gold);font-weight:600}
 /* Schienen zum Wischen */
@@ -229,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--muted)}
  .tag{padding-left:16px;padding-right:16px}
  .hero__text{order:1;padding:0}
  .sec{padding:96px 0}
+ .pain{grid-template-columns:repeat(4,1fr);gap:18px}
  .rail{max-width:var(--max);margin:0 auto;grid-auto-columns:calc((100%% - 3*14px)/4.3);gap:14px}
  .reels{grid-auto-columns:calc((100%% - 5*12px)/6.3)}
  .stats{grid-template-columns:repeat(3,1fr)}
@@ -353,10 +357,18 @@ def page(lang, preview=False):
 
     end_parts = t["pain_end"].rsplit(". ", 1)
     pain_end = e(end_parts[0]) + ". <strong>" + e(end_parts[1]) + "</strong>" if len(end_parts) == 2 else e(t["pain_end"])
+    def pain_line(x):   # zweiter Satz («Nicht du.», «Ausser dir.») steht allein auf der letzten Zeile
+        a, _, b = x.rstrip(".").rpartition(". ")
+        return f"{e(a)}. <span>{e(b)}.</span>" if a else e(x)
+    pain_img = [f"montag-1-{lang}", "montag-2", f"montag-3-{lang}", "montag-4"]   # Wecker und Konto in der Sprache der Seite
+    pain_li = "".join(
+        f'<li><img loading="lazy" decoding="async" src="{A}{n}-600.webp" srcset="{A}{n}-400.webp 400w, {A}{n}-600.webp 600w" '
+        f'sizes="(min-width:900px) 220px, (min-width:600px) 290px, calc(50vw - 30px)" width="600" height="1067" alt="{e(alt)}"><p>{pain_line(x)}</p></li>'
+        for n, x, alt in zip(pain_img, t["pain"], t["pain_alts"]))
     pain = f'''
 <section id="montag" class="sec">
  <div class="wrap"><p class="lbl">{e(t["pain_lbl"])}</p>
- <ul class="pain">{"".join(f"<li>{e(x)}</li>" for x in t["pain"])}</ul>
+ <ul class="pain">{pain_li}</ul>
  <p class="pain__end">{pain_end}</p></div>
 </section>'''
 
