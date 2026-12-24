@@ -44,6 +44,14 @@ def kauf(t):
     return f'{t["buy"]}?currency={t["currency"]}&amp;quantity_1=1&amp;quantity_locked'
 
 
+def schalter(lang, ziel):
+    """Sprachschalter oben rechts: DE und EN (Albanisch bleibt unten, nur auf der albanischen Seite steht oben auch SQ)."""
+    ls = ("de", "en") if lang != "sq" else ("de", "en", "sq")
+    return ('<nav class="sw" aria-label="Sprache / Language">' + "".join(
+        f'<a href="{ziel[l]}" hreflang="{l}" lang="{l}" data-lang="{l}" aria-label="{T[l]["lang_name"]}"' + (' aria-current="page"' if l == lang else "") + f'>{l.upper()}</a>'
+        for l in ls) + "</nav>")
+
+
 def fuss_link(h, n, P, preview):
     if preview:   # in der Vorschau geht nur das Porträt auf, die Rechtsseiten sind nicht dabei
         h = P + h.lstrip("/") + "index.html" if "arigon-ramosaj" in h else "#"
@@ -129,6 +137,13 @@ h2{font-size:var(--t2);line-height:1.22}
 /* Kopf */
 .top{display:flex;align-items:center;height:52px}
 .mark{font:500 var(--t5)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+/* Sprachschalter oben rechts */
+.sw{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:3px}
+.sw a{display:grid;place-items:center;min-width:44px;height:32px;font:500 var(--t5)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-indent:.12em;text-decoration:none;color:var(--soft);position:relative}
+.sw a::before{content:"";position:absolute;inset:-9px 0}
+.sw a+a{border-left:1px solid var(--line)}
+.sw a[aria-current]{background:rgba(201,162,39,.16);color:var(--gold2)}
+@media (max-width:350px){.sw a{min-width:36px}.top .mark{letter-spacing:.2em}}
 /* Hero mit Wechselbildern */
 .show{position:relative;overflow:hidden;background:#111;height:clamp(180px,calc(100vh - 400px),520px)}
 @supports (height:1svh){.show{height:clamp(180px,calc(100svh - 400px),520px)}}
@@ -383,7 +398,7 @@ def page(lang, preview=False):
         slides.append(f'<div class="slide{" on" if i == 0 else ""}">{img}</div>')
     bars = "".join('<i></i>' for _ in HERO)
     hero = f'''
-<header class="wrap top"><a class="mark" href="{home[lang]}">Built Differently</a></header>
+<header class="wrap top"><a class="mark" href="{home[lang]}">Built Differently</a>{schalter(lang, home)}</header>
 <main id="inhalt-start">
 <section id="start" class="hero">
  <div class="show" id="show"><div class="bars" aria-hidden="true">{bars}</div>{"".join(slides)}<p class="tag">{e(t["hero_tag"])}</p></div>
@@ -586,7 +601,7 @@ def portraet(lang, preview=False):
     hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + weg[l]}">' for l in weg)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + weg["de"]}">'
     foot_links = "".join(fuss_link(h, n, P, preview).replace(">" + e(n), (' aria-current="page">' if "arigon-ramosaj" in h else ">") + e(n)) for h, n in t["foot"])
-    lang_links = "".join(f'<a href="{ziel[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{T[l]["lang_name"]}</a>' for l in weg)
+    lang_links = "".join(f'<a href="{ziel[l]}" hreflang="{l}" lang="{l}" data-lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{T[l]["lang_name"]}</a>' for l in weg)
     ticks = "".join(f"<li>{ck}{e(x)}</li>" for x in t["price_ticks"])
     return f'''<!doctype html>
 <html lang="{t["lang"]}">
@@ -619,7 +634,7 @@ def portraet(lang, preview=False):
 </head>
 <body>
 <a class="skip" href="#portraet">{e(t["skip"])}</a>
-<header class="wrap top"><a class="mark" href="{home}">Built Differently</a></header>
+<header class="wrap top"><a class="mark" href="{home}">Built Differently</a>{schalter(lang, ziel)}</header>
 <main>
 <section id="portraet" class="sec" style="border-top:0;padding-top:8px">
  <div class="wrap autor">
@@ -645,7 +660,7 @@ def portraet(lang, preview=False):
  <nav class="fl" style="margin-top:6px" aria-label="Sprache / Language">{lang_links}</nav>
  <p class="small fn">{e(t["foot_note"])} © 2026 Arigon Ramosaj</p>
 </div></footer>
-<script>(function(){{{WAEHRUNG}}})();</script>
+<script>(function(){{{WAEHRUNG}document.addEventListener("click",function(v){{var a=v.target.closest&&v.target.closest("a[data-lang]");if(a){{try{{localStorage.setItem("bd-lang",a.getAttribute("data-lang"))}}catch(x){{}}}}}})}})();</script>
 </body>
 </html>
 '''
