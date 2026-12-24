@@ -36,9 +36,9 @@ T = {}
 
 T["de"] = dict(
     lang="de-CH", og_locale="de_CH", path="", buy="https://www.checkout-ds24.com/product/752800",
-    pages=157, price="CHF 39", price_num="39.00", currency="CHF",
+    pages=157, price="CHF 39", price_eu="39 €", price_num="39.00", currency="CHF",
     title="Built Differently | Das E-Book von Arigon Ramosaj",
-    desc="Du machst alles richtig und kommst trotzdem nicht vorwärts? Das E-Book von Arigon Ramosaj erklärt, was dir Schule, Bank und Chef nie erklärt haben. 157 Seiten, PDF, CHF 39, 60 Tage Geld zurück.",
+    desc="Du machst alles richtig und kommst trotzdem nicht vorwärts? Das E-Book von Arigon Ramosaj erklärt, was dir Schule, Bank und Chef nie erklärt haben. 157 Seiten, PDF, 60 Tage Geld zurück.",
     og_alt="Arigon Ramosaj nachts im Mantel, daneben das Cover von Built Differently",
     lang_name="Deutsch",
     hero_alts=["Arigon Ramosaj nachts im Mantel, hinter ihm die Lichter von Zürich",
@@ -86,7 +86,7 @@ T["de"] = dict(
         ("VI", "Der Mann im Spiegel", "Du wirst eingeordnet, bevor du den Mund aufmachst. Passform, Stoff, Farbe und zwölf Teile, die reichen."),
         ("VII", "Der Kodex", "Disziplin, dein Kreis, dein Wort. Und wofür du das alles machst."),
     ],
-    price_note="Einmal zahlen. Kein Abo. In der EU: EUR 39.",
+    price_note="Einmal zahlen. Kein Abo.",
     price_ticks=["Sofort als PDF auf deinem Handy", "60 Tage Geld-zurück-Garantie"],
     # Autor
     author_lbl="Der Autor",
@@ -145,9 +145,9 @@ T["de"] = dict(
 
 T["en"] = dict(
     lang="en-US", og_locale="en_US", path="en/", buy="https://www.checkout-ds24.com/product/752940",
-    pages=156, price="$39", price_num="39.00", currency="USD",
+    pages=156, price="$39", price_eu="€39", price_num="39.00", currency="USD",
     title="Built Differently | The e-book by Arigon Ramosaj",
-    desc="You do everything right and you're still not getting ahead? The e-book by Arigon Ramosaj explains what school, the bank and your boss never explained. 156 pages, PDF, $39, 60-day money-back guarantee.",
+    desc="You do everything right and you're still not getting ahead? The e-book by Arigon Ramosaj explains what school, the bank and your boss never explained. 156 pages, PDF, 60-day money-back guarantee.",
     og_alt="Arigon Ramosaj at night in a coat, next to the cover of Built Differently",
     lang_name="English",
     hero_alts=["Arigon Ramosaj at night in a coat, the lights of Zürich behind him",
@@ -192,7 +192,7 @@ T["en"] = dict(
         ("VI", "The Man in the Mirror", "You get sized up before you open your mouth. Fit, fabric, color and twelve pieces that are enough."),
         ("VII", "The Code", "Discipline, your circle, your word. And what you're doing all of it for."),
     ],
-    price_note="Pay once. No subscription. In Europe: €39.",
+    price_note="Pay once. No subscription.",
     price_ticks=["Instant PDF on your phone", "60-day money-back guarantee"],
     author_lbl="The author",
     author_h2="Who wrote this.",
@@ -238,7 +238,7 @@ T["en"] = dict(
     end_h2="You read this far. That's already a difference.",
     end_quote="Everyone comes and goes. In the end, you remain.",
     end_video="Short video: Built Differently on a phone, with the cover and a chapter page",
-    foot=[("/en/terms/", "Terms"), ("/en/privacy/", "Privacy"), ("/en/contact/", "Contact"), ("/en/imprint/", "Imprint")],
+    foot=[("/en/terms/", "Terms"), ("/en/privacy/", "Privacy"), ("/en/contact/", "Contact"), ("/en/imprint/", "Imprint"), ("/en/arigon-ramosaj/", "Portrait")],
     foot_note="Sales and payment through Digistore24.",
     badge="https://www.digistore24.com/trusted-badge/49262/VFoiIaa2jqqYzd3/salespage",
     skip="Skip to content",
@@ -246,9 +246,9 @@ T["en"] = dict(
 
 T["sq"] = dict(
     lang="sq", og_locale="sq_AL", path="sq/", buy="https://www.checkout-ds24.com/product/752800",
-    pages=153, price="CHF 39", price_num="39.00", currency="CHF",
+    pages=153, price="CHF 39", price_eu="39 €", price_num="39.00", currency="CHF",
     title="Built Differently | Libri elektronik i Arigon Ramosajt",
-    desc="I bën të gjitha si duhet dhe prapë nuk po ecën përpara? Libri elektronik i Arigon Ramosajt shpjegon atë që shkolla, banka dhe shefi s'ta kanë shpjeguar kurrë. 153 faqe, PDF, CHF 39, 60 ditë garanci kthimi parash.",
+    desc="I bën të gjitha si duhet dhe prapë nuk po ecën përpara? Libri elektronik i Arigon Ramosajt shpjegon atë që shkolla, banka dhe shefi s'ta kanë shpjeguar kurrë. 153 faqe, PDF, 60 ditë garanci kthimi parash.",
     og_alt="Arigon Ramosaj natën me pallto, pranë kopertinës së Built Differently",
     lang_name="Shqip",
     hero_alts=["Arigon Ramosaj natën me pallto, pas tij dritat e Zürichut",
@@ -293,7 +293,7 @@ T["sq"] = dict(
         ("VI", "Burri në pasqyrë", "Të vendosin në një kuti para se ta hapësh gojën. Masa, stofi, ngjyra dhe dymbëdhjetë pjesë që mjaftojnë."),
         ("VII", "Kodi", "Disiplina, rrethi yt, fjala jote. Dhe për çka i bën të gjitha këto."),
     ],
-    price_note="Paguan një herë. Pa abonim. Në BE: EUR 39.",
+    price_note="Paguan një herë. Pa abonim.",
     price_ticks=["PDF menjëherë në telefonin tënd", "60 ditë garanci kthimi parash"],
     author_lbl="Autori",
     author_h2="Kush e ka shkruar.",
@@ -339,8 +339,48 @@ T["sq"] = dict(
     end_h2="E lexove deri këtu. Ky është tashmë një ndryshim.",
     end_quote="Të gjithë vijnë e shkojnë. Në fund mbetesh ti.",
     end_video="Video e shkurtër: Built Differently në telefon, me kopertinën dhe një faqe kapitulli",
-    foot=[("/agb/", "Kushtet"), ("/datenschutz/", "Privatësia"), ("/kontakt/", "Kontakt"), ("/impressum/", "Impresum")],
+    foot=[("/agb/", "Kushtet"), ("/datenschutz/", "Privatësia"), ("/kontakt/", "Kontakt"), ("/impressum/", "Impresum"), ("/sq/arigon-ramosaj/", "Portreti")],
     foot_note="Shitja dhe pagesa përmes Digistore24. Faqja e pagesës është në gjermanisht.",
     badge="https://www.digistore24.com/trusted-badge/49260/h32i3B1I4uMBV23/salespage",
     skip="Kalo te përmbajtja",
 )
+
+# ---------------------------------------------------------------------------
+# Porträt (/arigon-ramosaj/, /en/arigon-ramosaj/, /sq/arigon-ramosaj/): Arigons Text vom 19.11.2026.
+# Geändert am 24.12.2026: Titel ohne «bleibt dabei gern im Hintergrund», Absatz über «mehrere Millionen» weg, erster Satz
+# im letzten Absatz angepasst. EN und SQ sind Übersetzungen davon.
+PORTRAET = {
+ "de": dict(
+    title="Arigon Ramosaj | Porträt | Built Differently",
+    desc="Arigon Ramosaj über seinen Weg vom Detailhandel zu eigenen Marken, seine Geschäfte über Grenzen hinweg und die Rolle seiner Familie.",
+    lbl="Porträt · Dezember 2026",
+    h1="Arigon Ramosaj baut Geschäfte über Grenzen hinweg auf.",
+    alt="Arigon Ramosaj nachts im Mantel unter einer Strassenlaterne",
+    buch="Sein Buch",
+    txt=["Auf dem Cover seines Buches Built Differently steht sein Name. Bei seinen Geschäften hält Arigon Ramosaj das anders. Der Unternehmer lebt in der Schweiz, baut Marken auf und investiert eigenes Geld. Welche Beteiligungen er hält und mit wem er zusammenarbeitet, behält er weitgehend für sich.",
+         "Ramosaj wuchs in Slowenien auf. In der Schweiz lernte er Deutsch und arbeitete im Detailhandel. Eine Erfahrung aus dieser Zeit prägt seine Arbeit bis heute. Wer ein Produkt verkauft, erfährt im direkten Gespräch mit Kunden oft mehr darüber als aus den eigenen Verkaufszahlen. Bei einer seiner Marken führte das zu einer einfachen Änderung. Heute liegt jeder Bestellung eine Anleitung bei, die Kunden durch die Anwendung führt. Solche Entscheidungen beschäftigen ihn auch dann, wenn sein Name auf der Verpackung keine Rolle spielt.",
+         "Seine Geschäfte reichen nach eigenen Angaben von der Schweiz nach Deutschland, Frankreich und Italien, bis nach Dubai sowie nach Slowenien, Albanien und Kosovo. Bei einigen Projekten übernimmt er den Aufbau selbst, bei anderen ist er als Investor beteiligt. Einen Teil seiner Beteiligungen hält er nach eigener Aussage über Gesellschaften. Welche Unternehmen dazugehören und wie gross sein Anteil jeweils ist, macht er nicht öffentlich.",
+         "Wofür er arbeitet, beschreibt er konkret. Er möchte aus eigenen Mitteln entscheiden können, welches Geschäft er als Nächstes aufbaut. Und er möchte für seine Familie da sein, auch an einem gewöhnlichen Dienstag, wenn jemand seine Zeit braucht. Darin liegt für ihn der persönliche Wert seiner Arbeit. Ob ein Kunde beim Kauf seinen Namen kennt, ist für ihn zweitrangig. Dass derselbe Kunde wiederkommt, interessiert ihn deutlich mehr."]),
+ "en": dict(
+    title="Arigon Ramosaj | Portrait | Built Differently",
+    desc="Arigon Ramosaj on his path from retail to his own brands, his business across borders and what his family means to him.",
+    lbl="Portrait · December 2026",
+    h1="Arigon Ramosaj builds businesses across borders.",
+    alt="Arigon Ramosaj at night in a coat under a street lamp",
+    buch="His book",
+    txt=["His name is on the cover of his book Built Differently. In his businesses, Arigon Ramosaj does it differently. The entrepreneur lives in Switzerland, builds brands and invests his own money. Which stakes he holds and who he works with, he largely keeps to himself.",
+         "Ramosaj grew up in Slovenia. In Switzerland he learned German and worked in retail. One lesson from that time still shapes his work today. Whoever sells a product often learns more about it by talking to customers than from the sales figures. At one of his brands that led to a simple change. Every order now comes with a guide that walks customers through using the product. Decisions like that matter to him even when his name isn't on the packaging.",
+         "By his own account, his business reaches from Switzerland to Germany, France and Italy, as far as Dubai and to Slovenia, Albania and Kosovo. Some projects he builds himself, in others he is involved as an investor. He says he holds part of his stakes through companies. Which companies those are and how large each share is, he does not make public.",
+         "What he works for, he describes in concrete terms. He wants to be able to decide with his own money which business he builds next. And he wants to be there for his family, even on an ordinary Tuesday when someone needs his time. To him, that is the personal value of his work. Whether a customer knows his name when buying comes second. That the same customer comes back interests him far more."]),
+ "sq": dict(
+    title="Arigon Ramosaj | Portreti | Built Differently",
+    desc="Arigon Ramosaj për rrugën e tij nga shitja me pakicë te markat e veta, bizneset përtej kufijve dhe rolin e familjes.",
+    lbl="Portreti · dhjetor 2026",
+    h1="Arigon Ramosaj ndërton biznese përtej kufijve.",
+    alt="Arigon Ramosaj natën me pallto nën një llambë rruge",
+    buch="Libri i tij",
+    txt=["Në kopertinën e librit të tij Built Differently qëndron emri i tij. Te bizneset e veta Arigon Ramosaj vepron ndryshe. Sipërmarrësi jeton në Zvicër, ndërton marka dhe investon paratë e veta. Cilat pjesëmarrje ka dhe me kë bashkëpunon, kryesisht e mban për vete.",
+         "Ramosaj u rrit në Slloveni. Në Zvicër mësoi gjermanisht dhe punoi në shitje me pakicë. Një përvojë nga ajo kohë ia formëson punën edhe sot. Kush shet një produkt, duke folur drejtpërdrejt me klientët shpesh mëson më shumë për të sesa nga shifrat e shitjes. Te njëra nga markat e tij kjo solli një ndryshim të thjeshtë. Sot çdo porosie i bashkëngjitet një udhëzues që e shoqëron klientin gjatë përdorimit. Vendime të tilla e angazhojnë edhe kur emri i tij në paketim nuk luan asnjë rol.",
+         "Sipas fjalëve të tij, bizneset e tij shtrihen nga Zvicra në Gjermani, Francë dhe Itali, deri në Dubai si dhe në Slloveni, Shqipëri dhe Kosovë. Disa projekte i ndërton vetë, në të tjera merr pjesë si investitor. Një pjesë të pjesëmarrjeve thotë se i mban përmes shoqërive. Cilat kompani janë dhe sa e madhe është pjesa e tij, nuk e bën publike.",
+         "Për çka punon, e përshkruan konkretisht. Dëshiron të vendosë me mjetet e veta se cilin biznes e ndërton më pas. Dhe dëshiron të jetë aty për familjen e tij, edhe në një të martë të zakonshme kur dikush ka nevojë për kohën e tij. Këtu qëndron për të vlera personale e punës së tij. Nëse klienti ia di emrin kur blen, për të është dytësore. Që i njëjti klient të kthehet, i intereson shumë më tepër."]),
+}

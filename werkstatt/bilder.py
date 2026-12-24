@@ -31,8 +31,10 @@ crop = im[380:1770, 400:1512]
 save(lift(crop, 0.9), 'arigon-autor', [600, 900], q_webp=60, q_jpg=74)
 
 # 3) Cover (echtes Buchcover)
-cov = cv2.imread('assets/bd/cover.jpg')
-save(cov, 'cover', [300, 620], q_webp=82)
+# pro Sprache das Cover der eigenen Ausgabe; rechts und unten 3 px weg (heller Rand vom PDF-Export)
+for src, name in (('assets/bd/cover.jpg', 'cover'), ('assets/bd/en/cover.jpg', 'cover-en'), ('assets/bd/sq/cover.jpg', 'cover-sq')):
+    cov = cv2.imread(src)[:-3, :-3]
+    save(cov, name, [300, 620], q_webp=82)
 
 # 4) Echte Buchseiten pro Sprache
 for lang in ['de', 'en', 'sq']:
@@ -101,5 +103,14 @@ for src in sorted(glob.glob('assets/bd/montag/*.jpg')):
     im = Image.open(src)
     for tw in (400, 600):
         im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS).save(f'{OUT}/{os.path.basename(src)[:-4]}-{tw}.webp', 'WEBP', quality=76, method=6)
+
+# 10) Porträt-Seite: echtes Foto (Arigon nachts unter der Laterne), Farben wie im Original, Farbprofil bleibt
+from PIL import ImageOps
+src = Image.open(f'{ARCHIV}/04_AUSWAHL_AUS_REST/1_Autorfoto/portrait-nacht-laterne.jpg'); icc = src.info.get('icc_profile')
+src = ImageOps.exif_transpose(src).crop((290, 500, 1882, 2490))
+for tw in (600, 900):
+    r = src.resize((tw, round(src.height * tw / src.width)), Image.LANCZOS)
+    r.save(f'{OUT}/portraet-{tw}.webp', 'WEBP', quality=74, method=6, icc_profile=icc)
+    if tw == 600: r.save(f'{OUT}/portraet-600.jpg', 'JPEG', quality=78, progressive=True, icc_profile=icc)
 
 print('fertig')

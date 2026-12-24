@@ -1,4 +1,4 @@
-"""Built Differently v3: baut index.html, en/index.html, sq/index.html aus werkstatt/texte.py.
+"""Built Differently v3: baut index.html, en/index.html, sq/index.html und die Porträt-Seiten aus werkstatt/texte.py.
 
 Aufruf aus dem Repo-Ordner:
   python3 werkstatt/seite.py             -> schreibt die echten Seiten (live-Pfade, mit Tracking)
@@ -9,7 +9,7 @@ Typografie: genau fünf Grössen (--t1 Titel, --t2 Zwischentitel, --t3 Text, --t
 import html, math, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from texte import T, REELS, HERO, JOURNEY
+from texte import T, REELS, HERO, JOURNEY, PORTRAET
 
 SITE = "https://builtdifferently.ch/"
 MAIL = "builtdifferently.book@gmail.com"
@@ -18,6 +18,36 @@ REEL_ALT = json.load(open(os.path.join(os.path.dirname(__file__), "reels_alt.jso
 
 def e(s):
     return html.escape(s, quote=True)
+
+
+def pr(t, s):
+    """Preis je Land: beide Währungen stehen im HTML, das Skript im Kopf zeigt vor dem ersten Bild nur die richtige."""
+    nb = lambda x: e(x).replace(" ", "&nbsp;")
+    return e(s).replace(e(t["price"]), f'<data class="p0" value="39">{nb(t["price"])}</data><data class="p1" value="39">{nb(t["price_eu"])}</data>')
+
+
+def land(lang):
+    """Kopf-Skript: Zeitzone des Geräts -> Währung. DE/SQ: Schweiz und Liechtenstein CHF, sonst Euro. EN: Europa Euro, sonst Dollar."""
+    test = (r"/^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$|^Africa\/Ceuta$|^Asia\/(Nicosia|Famagusta)$/.test(z)" if lang == "en"
+            else r"/\//.test(z)&&!/^(Etc\/|Europe\/(Zurich|Vaduz|Busingen)$)/.test(z)")
+    return ('<script>(function(){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(x){}'
+            f'if({test})document.documentElement.className="eu"}})();</script>')
+
+
+# Am Seitenende: die nicht gezeigte Währung ganz entfernen und den Kauflink auf Euro stellen
+WAEHRUNG = ('var eu=document.documentElement.className==="eu";Array.prototype.forEach.call(document.querySelectorAll(eu?".p0":".p1"),function(n){n.parentNode.removeChild(n)});'
+            'if(eu)Array.prototype.forEach.call(document.querySelectorAll("a[data-kauf]"),function(a){a.href=a.href.replace(/currency=[A-Z]{3}/,"currency=EUR")});')
+
+
+def kauf(t):
+    """Kauflink: Währung wie auf der Seite, Menge fest auf 1 (keine Mengenauswahl in der Kasse)."""
+    return f'{t["buy"]}?currency={t["currency"]}&amp;quantity_1=1&amp;quantity_locked'
+
+
+def fuss_link(h, n, P, preview):
+    if preview:   # in der Vorschau geht nur das Porträt auf, die Rechtsseiten sind nicht dabei
+        h = P + h.lstrip("/") + "index.html" if "arigon-ramosaj" in h else "#"
+    return f'<a href="{h}">{e(n)}</a>'
 
 
 def fmt_views(n, lang):
@@ -82,10 +112,13 @@ h2{font-size:var(--t2);line-height:1.22}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
 @media (min-width:600px) and (max-width:899px){body{max-width:640px;margin:0 auto}}
 .lbl{font:500 var(--t5)/1.3 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.p1,.eu .p0{display:none}
+.eu .p1{display:inline}
 .small{font-size:var(--t4);line-height:1.5;color:var(--muted)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#000;padding:10px 14px;z-index:99}
 .skip:focus{left:8px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;background:var(--gold);color:#0A0A0B;font:500 var(--t4)/1 OS,"Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:3px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.btn b{font:inherit}
 .btn:hover{background:var(--gold2)}
 .btn span{font:400 var(--t3)/1 system-ui,sans-serif;letter-spacing:0}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
@@ -148,7 +181,7 @@ details[open]>summary::after{content:"\2013"}
 .parts span{display:block;color:var(--soft);font-size:var(--t4)}
 .card{margin-top:22px;padding:20px;border:1px solid rgba(201,162,39,.45);border-radius:4px;background:linear-gradient(180deg,#151410,#101011)}
 .card__top{display:flex;align-items:center;gap:14px}
-.card__top img{width:56px}
+.card__top img{width:58px;border:1px solid #2B2820}
 .price{font:600 var(--t1)/1 PF,Georgia,serif}
 .card .buy{max-width:none}
 .ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
@@ -157,6 +190,12 @@ details[open]>summary::after{content:"\2013"}
 .autor{display:grid;gap:22px}
 .autor__img img{width:100%%;aspect-ratio:4/5;object-fit:cover;object-position:50%% 30%%;border-radius:3px}
 .name{margin-top:14px;font-weight:600}
+/* Porträt-Seite */
+.por{margin-top:16px;display:grid;gap:14px;max-width:60ch}
+.por p{color:var(--soft)}
+.por p:first-child{color:var(--text)}
+.buch{max-width:520px}
+.buch .card{margin-top:14px}
 .story{margin-top:10px;color:var(--soft);max-width:60ch}
 .code{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .code li{font:600 var(--t3)/1.45 PF,Georgia,serif}
@@ -261,11 +300,12 @@ def page(lang, preview=False):
         home = {"de": "/", "en": "/en/", "sq": "/sq/"}
 
     ck = '<span class="ck" aria-hidden="true"></span>'
-    buy_attr = f'href="{t["buy"]}" data-kauf rel="noopener"'
+    buy_attr = f'href="{kauf(t)}" data-kauf rel="noopener"'
+    cov = "cover" + ("" if lang == "de" else "-" + lang)   # Cover der eigenen Ausgabe
 
     def buyblock(idattr="", sub=None):
         sub = t["mini"] if sub is None else sub
-        return (f'<div class="buy"{idattr}><a class="btn" {buy_attr}>{e(t["cta"])} <span aria-hidden="true">→</span></a>'
+        return (f'<div class="buy"{idattr}><a class="btn" {buy_attr}><b>{pr(t, t["cta"])}</b> <span aria-hidden="true">→</span></a>'
                 + (f'<p class="small">{e(sub)}</p>' if sub else "") + '</div>')
 
     # ---------- Kopf ----------
@@ -277,12 +317,12 @@ def page(lang, preview=False):
          "bookFormat": "https://schema.org/EBook", "numberOfPages": t["pages"],
          "author": {"@type": "Person", "@id": SITE + "#arigon", "name": "Arigon Ramosaj",
                     "url": SITE + "arigon-ramosaj/", "sameAs": ["https://www.instagram.com/arigon.ramosaj"]},
-         "image": SITE + "assets/v2/cover-620.jpg", "description": t["desc"], "url": url},
+         "image": SITE + f"assets/v2/{cov}-620.jpg", "description": t["desc"], "url": url},
         {"@type": "Product", "@id": url + "#produkt", "name": "Built Differently (E-Book, PDF)",
-         "image": [SITE + "assets/v2/cover-620.jpg", SITE + "assets/" + og_img],
+         "image": [SITE + f"assets/v2/{cov}-620.jpg", SITE + "assets/" + og_img],
          "description": t["desc"], "brand": {"@type": "Brand", "name": "Built Differently"},
-         "offers": {"@type": "Offer", "price": t["price_num"], "priceCurrency": t["currency"],
-                    "availability": "https://schema.org/InStock", "url": url}}]}
+         "offers": [{"@type": "Offer", "price": t["price_num"], "priceCurrency": c,
+                     "availability": "https://schema.org/InStock", "url": url} for c in (t["currency"], "EUR")]}]}
     redirect = ""
     if lang == "de" and not preview:
         redirect = ('<script>(function(){var k="bd-lang",s=null,q=location.search.match(/[?&]lang=(de|en|sq)(&|$)/);'
@@ -300,7 +340,7 @@ def page(lang, preview=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{redirect}
+{redirect}{land(lang)}
 <title>{e(t["title"])}</title>
 {('<meta name="claude:search" content="Vorschau der neuen Verkaufsseite für das E-Book Built Differently: dunkle, schnelle Seite mit Wechselbildern aus dem echten Leben des Autors, Kaufknopf im ersten Bildschirm, echten Buchseiten zum Wischen, Paket, Garantie und Fragen.">') if preview else ''}
 <meta name="description" content="{e(t["desc"])}">
@@ -387,13 +427,13 @@ def page(lang, preview=False):
     paket = f'''
 <section id="paket" class="sec">
  <div class="wrap paket">
-  <div><div class="hd"><p class="lbl">{e(t["pack_lbl"])}</p><h2>{e(t["pack_h2"])}</h2></div>
+  <div><div class="hd"><p class="lbl">{e(t["pack_lbl"])}</p><h2>{pr(t, t["pack_h2"])}</h2></div>
    <ul class="chips">{chips}</ul>
    <details class="acc"><summary>{e(t["parts_summary"])}</summary><div class="acc__in"><ol class="parts">{parts}</ol></div></details>
   </div>
   <div class="card">
-   <div class="card__top"><picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" width="300" height="425" alt="{e(t["cover_alt"])}"></picture>
-   <div><p class="price">{e(t["price"])}</p><p class="small">{e(t["price_note"])}</p></div></div>
+   <div class="card__top"><picture><source type="image/webp" srcset="{A}{cov}-300.webp"><img loading="lazy" src="{A}{cov}-300.jpg" width="300" height="426" alt="{e(t["cover_alt"])}"></picture>
+   <div><p class="price">{pr(t, t["price"])}</p><p class="small">{e(t["price_note"])}</p></div></div>
    {buyblock(sub="")}
    <ul class="ticks">{"".join(f"<li>{ck}{e(x)}</li>" for x in t["price_ticks"])}</ul>
   </div>
@@ -465,8 +505,8 @@ def page(lang, preview=False):
                      f'data-poster="{A}promo-{lang}.webp" aria-label="{e(t["end_video"])}"><source data-src="{A}promo-{lang}.mp4" type="video/mp4"></video>'
                      f'</figure>')
     else:
-        end_media = (f'<picture><source type="image/webp" srcset="{A}cover-300.webp"><img loading="lazy" src="{A}cover-300.jpg" '
-                     f'width="300" height="425" alt="{e(t["cover_alt"])}"></picture>')
+        end_media = (f'<picture><source type="image/webp" srcset="{A}{cov}-300.webp"><img loading="lazy" src="{A}{cov}-300.jpg" '
+                     f'width="300" height="426" alt="{e(t["cover_alt"])}"></picture>')
     schluss = f'''
 <section id="schluss" class="sec alt">
  <div class="wrap end">
@@ -479,11 +519,11 @@ def page(lang, preview=False):
 </section>
 </main>'''
 
-    foot_links = "".join(f'<a href="{(h if not preview else "#")}">{e(n)}</a>' for h, n in t["foot"])
+    foot_links = "".join(fuss_link(h, n, P, preview) for h, n in t["foot"])
     lang_links = "".join(
         f'<a href="{home[l]}" hreflang="{l}" lang="{l}" data-lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{T[l]["lang_name"]}</a>'
         for l in ("de", "en", "sq"))
-    script = '''<script>(function(){
+    script = '<script>(function(){' + WAEHRUNG + '})();</script>' + '''<script>(function(){
 (function(){var v=document.querySelector("video.promo");if(!v)return;var src=v.querySelector("source[data-src]");
 var load=function(){if(v.hasAttribute("data-poster")){v.poster=v.getAttribute("data-poster");v.removeAttribute("data-poster")}if(src&&src.hasAttribute("data-src")){src.src=src.getAttribute("data-src");src.removeAttribute("data-src");v.load()}};
 var play=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};
@@ -519,7 +559,7 @@ k.addEventListener("keydown",function(ev){if(ev.key==="ArrowLeft"||ev.key==="Arr
  <nav class="fl" style="margin-top:6px" aria-label="Sprache / Language">{lang_links}</nav>
  <p class="small fn">{e(t["foot_note"])} © 2026 Arigon Ramosaj</p>
 </div></footer>
-<div class="bar" id="leiste" data-stelle="leiste" inert><span class="small">{e(t["bar_txt"])}</span><a class="btn" {buy_attr}>{e(t["cta_short"])} <span aria-hidden="true">→</span></a></div>
+<div class="bar" id="leiste" data-stelle="leiste" inert><span class="small">{pr(t, t["bar_txt"])}</span><a class="btn" {buy_attr}>{e(t["cta_short"])} <span aria-hidden="true">→</span></a></div>
 {script}
 {"" if preview else f'<script src="{t["badge"]}" async></script>'}
 '''
@@ -527,7 +567,97 @@ k.addEventListener("keydown",function(ev){if(ev.key==="ArrowLeft"||ev.key==="Arr
     return head + "\n<body>\n" + skip + hero + pain + look + paket + autor + reach + garantie + fragen + schluss + foot + "</body>\n</html>\n"
 
 
+def portraet(lang, preview=False):
+    """Porträt-Seite im gleichen Design: echtes Foto, Text, darunter das Buch mit Kaufknopf."""
+    t, p = T[lang], PORTRAET[lang]
+    up = "../" if lang == "de" else "../../"
+    P = up if preview else "/"
+    A = P + "assets/v2/"
+    weg = {l: T[l]["path"] + "arigon-ramosaj/" for l in ("de", "en", "sq")}
+    url = SITE + weg[lang]
+    home = P + T[lang]["path"] + ("index.html" if preview else "")
+    ziel = {l: P + weg[l] + ("index.html" if preview else "") for l in weg}
+    cov = "cover" + ("" if lang == "de" else "-" + lang)
+    ck = '<span class="ck" aria-hidden="true"></span>'
+    css = " ".join(line.strip() for line in (CSS % {"F": A + "fonts/"}).strip().splitlines())
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "inLanguage": lang, "name": p["title"],
+          "mainEntity": {"@type": "Person", "@id": SITE + "#arigon", "name": "Arigon Ramosaj", "url": SITE + "arigon-ramosaj/",
+                         "image": SITE + "assets/v2/portraet-600.jpg", "sameAs": ["https://www.instagram.com/arigon.ramosaj"]}}
+    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + weg[l]}">' for l in weg)
+    hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE + weg["de"]}">'
+    foot_links = "".join(fuss_link(h, n, P, preview).replace(">" + e(n), (' aria-current="page">' if "arigon-ramosaj" in h else ">") + e(n)) for h, n in t["foot"])
+    lang_links = "".join(f'<a href="{ziel[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{T[l]["lang_name"]}</a>' for l in weg)
+    ticks = "".join(f"<li>{ck}{e(x)}</li>" for x in t["price_ticks"])
+    return f'''<!doctype html>
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{land(lang)}
+<title>{e(p["title"])}</title>
+<meta name="description" content="{e(p["desc"])}">
+<meta name="robots" content="{"noindex" if preview else "index, follow, max-image-preview:large"}">
+<link rel="canonical" href="{url}">
+{hreflang}
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Built Differently">
+<meta property="og:locale" content="{t["og_locale"]}">
+<meta property="og:title" content="{e(p["title"])}">
+<meta property="og:description" content="{e(p["desc"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/v2/portraet-600.jpg">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="{P}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{P}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{P}apple-touch-icon.png">
+<link rel="manifest" href="{P}site.webmanifest">
+<link rel="preload" href="{A}fonts/playfair-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>{css}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{"" if preview else '<script src="/assets/stats.js?v=2" defer></script>'}
+</head>
+<body>
+<a class="skip" href="#portraet">{e(t["skip"])}</a>
+<header class="wrap top"><a class="mark" href="{home}">Built Differently</a></header>
+<main>
+<section id="portraet" class="sec" style="border-top:0;padding-top:8px">
+ <div class="wrap autor">
+  <div class="autor__img"><picture><source type="image/webp" srcset="{A}portraet-600.webp 600w, {A}portraet-900.webp 900w" sizes="(min-width:900px) 400px, 100vw"><img src="{A}portraet-600.jpg" width="600" height="750" alt="{e(p["alt"])}" fetchpriority="high"></picture></div>
+  <div>
+   <div class="hd"><p class="lbl">{e(p["lbl"])}</p><h1>{e(p["h1"])}</h1></div>
+   <div class="por">{"".join(f"<p>{e(x)}</p>" for x in p["txt"])}</div>
+  </div>
+ </div>
+</section>
+<section id="buch" class="sec alt">
+ <div class="wrap"><div class="buch"><p class="lbl">{e(p["buch"])}</p>
+  <div class="card">
+   <div class="card__top"><picture><source type="image/webp" srcset="{A}{cov}-300.webp"><img loading="lazy" src="{A}{cov}-300.jpg" width="300" height="426" alt="{e(t["cover_alt"])}"></picture>
+   <div><p class="price">{pr(t, t["price"])}</p><p class="small">{e(t["price_note"])}</p></div></div>
+   <div class="buy"><a class="btn" href="{kauf(t)}" data-kauf rel="noopener"><b>{pr(t, t["cta"])}</b> <span aria-hidden="true">→</span></a></div>
+   <ul class="ticks">{ticks}</ul>
+  </div></div></div>
+</section>
+</main>
+<footer style="padding-bottom:44px"><div class="wrap">
+ <nav class="fl" aria-label="Rechtliches">{foot_links}</nav>
+ <nav class="fl" style="margin-top:6px" aria-label="Sprache / Language">{lang_links}</nav>
+ <p class="small fn">{e(t["foot_note"])} © 2026 Arigon Ramosaj</p>
+</div></footer>
+<script>(function(){{{WAEHRUNG}}})();</script>
+</body>
+</html>
+'''
+
+
 def build(out=".", preview=False):
+    for lang in ("de", "en", "sq"):
+        d = os.path.join(out, T[lang]["path"], "arigon-ramosaj")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(portraet(lang, preview))
+        print("geschrieben", os.path.join(d, "index.html"))
     for lang in ("de", "en", "sq"):
         d = os.path.join(out, T[lang]["path"])
         os.makedirs(d, exist_ok=True)

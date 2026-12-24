@@ -17,12 +17,12 @@ photo = cv2.LUT(photo, lut)
 # Ausschnitt: Gesicht und Oberkörper, Format 560x630
 crop = photo[620:2620, 140:1918]          # 1778 x 2000  (0.889)
 crop = cv2.resize(crop, (560, 630), interpolation=cv2.INTER_AREA)
-cover = cv2.imread('assets/bd/cover.jpg')
+COVER = {'de': 'assets/bd/cover.jpg', 'en': 'assets/bd/en/cover.jpg', 'sq': 'assets/bd/sq/cover.jpg'}   # Cover der eigenen Ausgabe
 
 TXT = {
- 'de': ('DAS E-BOOK VON ARIGON RAMOSAJ', 'Was dir Schule, Bank und Chef nie erklärt haben.', '157 SEITEN · PDF · CHF 39'),
- 'en': ('THE E-BOOK BY ARIGON RAMOSAJ', 'What school, the bank and your boss never explained to you.', '156 PAGES · PDF · $39'),
- 'sq': ('LIBRI ELEKTRONIK I ARIGON RAMOSAJT', 'Çka nuk ta kanë shpjeguar kurrë shkolla, banka dhe shefi.', '153 FAQE · PDF · CHF 39'),
+ 'de': ('DAS E-BOOK VON ARIGON RAMOSAJ', 'Was dir Schule, Bank und Chef nie erklärt haben.', '157 SEITEN · PDF · SOFORT AUF DEM HANDY'),
+ 'en': ('THE E-BOOK BY ARIGON RAMOSAJ', 'What school, the bank and your boss never explained to you.', '156 PAGES · PDF · INSTANTLY ON YOUR PHONE'),
+ 'sq': ('LIBRI ELEKTRONIK I ARIGON RAMOSAJT', 'Çka nuk ta kanë shpjeguar kurrë shkolla, banka dhe shefi.', '153 FAQE · PDF · MENJËHERË NË TELEFON'),
 }
 
 def wrap(draw, text, font, width):
@@ -34,6 +34,7 @@ def wrap(draw, text, font, width):
     lines.append(cur); return lines
 
 for lang, (lbl, sub, foot) in TXT.items():
+    cover = cv2.imread(COVER[lang])[:-3, :-3]   # heller Rand vom PDF-Export weg
     canvas = np.full((630, 1200, 3), (11, 10, 10), np.uint8)
     canvas[:, :560] = crop
     # weicher Übergang vom Foto ins Schwarz
